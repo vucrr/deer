@@ -7,6 +7,42 @@ export interface TripMedia {
   poster?: string
 }
 
+/** 家庭共建条目：成员在同一趟旅行下补的照片和文字 */
+export interface TripContribution {
+  id: string
+  authorOpenid?: string
+  authorName: string
+  authorAvatar?: string
+  /** 第几天（从 1 开始），未指定则不归到具体某天 */
+  day?: number
+  text?: string
+  media?: TripMedia[]
+  createdAt: number
+}
+
+/** 一句话/语音日记 */
+export interface DiaryItem {
+  id: string
+  /** YYYY-MM-DD */
+  date: string
+  text?: string
+  /** 云存储语音 fileID */
+  audio?: string
+  /** 秒 */
+  duration?: number
+  authorOpenid?: string
+  authorName?: string
+  authorAvatar?: string
+  createdAt: number
+}
+
+export interface TripHotel {
+  name: string
+  address?: string
+  latitude?: number
+  longitude?: number
+}
+
 export interface BudgetItem {
   category: string
   /** 预算金额（规划用） */
@@ -133,6 +169,9 @@ export interface Trip {
   itinerary?: ItineraryDay[]
   expenses?: ExpenseItem[]
   checkins?: CheckinItem[]
+  entries?: TripContribution[]
+  diaries?: DiaryItem[]
+  hotel?: TripHotel | null
   note?: string
   /** 由规划转成记录时的原规划 id */
   sourcePlanId?: string

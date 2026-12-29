@@ -28,6 +28,10 @@ interface PlanForm {
   tags: string[]
   checklist: ChecklistItem[]
   itinerary: ItineraryDay[]
+  hotelName: string
+  hotelAddress: string
+  hotelLatitude?: number
+  hotelLongitude?: number
   note: string
 }
 
@@ -45,6 +49,8 @@ const EMPTY_FORM: PlanForm = {
   tags: [],
   checklist: [],
   itinerary: [{ day: 1, items: [] }],
+  hotelName: '',
+  hotelAddress: '',
   note: '',
 }
 
@@ -73,6 +79,10 @@ export default function PlanEdit() {
         tags: trip.tags || [],
         checklist: trip.checklist || [],
         itinerary: trip.itinerary?.length ? trip.itinerary : [{ day: 1, items: [] }],
+        hotelName: trip.hotel?.name || '',
+        hotelAddress: trip.hotel?.address || '',
+        hotelLatitude: trip.hotel?.latitude,
+        hotelLongitude: trip.hotel?.longitude,
         note: trip.note || '',
       })
     })
@@ -126,6 +136,15 @@ export default function PlanEdit() {
       companions,
       checklist: form.checklist,
       itinerary,
+      hotel:
+        form.hotelName.trim() || form.hotelAddress.trim()
+          ? {
+              name: form.hotelName.trim() || '住宿',
+              address: form.hotelAddress.trim() || undefined,
+              latitude: form.hotelLatitude,
+              longitude: form.hotelLongitude,
+            }
+          : null,
       note: form.note.trim(),
       createdAt: Date.now(),
       updatedAt: Date.now(),
@@ -152,6 +171,20 @@ export default function PlanEdit() {
   }
 
   const today = todayStr()
+
+  const pickHotel = async () => {
+    try {
+      const res = await Taro.chooseLocation({})
+      patch({
+        hotelName: form.hotelName.trim() || res.name || '住宿',
+        hotelAddress: res.address || res.name || '',
+        hotelLatitude: res.latitude,
+        hotelLongitude: res.longitude,
+      })
+    } catch (e) {
+      // 用户取消选点
+    }
+  }
 
   const goDestinationGuide = () => {
     const query = [
@@ -257,6 +290,39 @@ export default function PlanEdit() {
             </View>
           </Picker>
         )}
+      </View>
+
+      {/* 住宿 */}
+      <View className="form-card">
+        <Text className="form-card__title">住宿</Text>
+        <Text className="form-card__tip">填好后「今日模式」可以一键导航到酒店</Text>
+        <View className="form-row">
+          <Text className="form-row__label">酒店 / 民宿</Text>
+          <Input
+            className="form-row__input"
+            value={form.hotelName}
+            maxlength={30}
+            placeholder="如：xx 酒店"
+            placeholderClass="form-placeholder"
+            onInput={(e) => patch({ hotelName: e.detail.value })}
+          />
+        </View>
+        <View className="form-row">
+          <Text className="form-row__label">地址</Text>
+          <Input
+            className="form-row__input"
+            value={form.hotelAddress}
+            maxlength={60}
+            placeholder="可手填或地图选点"
+            placeholderClass="form-placeholder"
+            onInput={(e) =>
+              patch({ hotelAddress: e.detail.value, hotelLatitude: undefined, hotelLongitude: undefined })
+            }
+          />
+          <Text className="plan-edit__map-pick" onClick={pickHotel}>
+            地图
+          </Text>
+        </View>
       </View>
 
       {/* 封面 */}

@@ -2,21 +2,29 @@ const cloud = require('wx-server-sdk')
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 
+// 云函数 V2 环境下，环境级 API Key 只用于数据库/存储等基础能力；
+// 云调用在部分环境需要账号级 AK/SK，因此在配置了 TCB_SECRET_ID/TCB_SECRET_KEY 时用独立实例发消息
+let openApiClient = null
+function getOpenApi() {
+  const secretId = process.env.TCB_SECRET_ID
+  const secretKey = process.env.TCB_SECRET_KEY
+  if (secretId && secretKey && typeof cloud.createNewInstance === 'function') {
+    if (!openApiClient) {
+      openApiClient = cloud.createNewInstance({
+        env: cloud.DYNAMIC_CURRENT_ENV,
+        secretId,
+        secretKey,
+      })
+    }
+    return openApiClient.openapi
+  }
+  return cloud.openapi
+}
+
 const db = cloud.database()
 const _ = db.command
+// memory_push_tasks 集合在云开发控制台手动创建；不在函数里 createCollection，避免冷启动多一次网络请求（免费版执行超时 3 秒）
 const TASKS = 'memory_push_tasks'
-let ensured = false
-
-/** 集合不存在时自动补建，已存在时忽略报错 */
-async function ensureTasks() {
-  if (ensured) return
-  try {
-    await db.createCollection(TASKS)
-  } catch (e) {
-    // 已存在或无权限时交给后续读写处理
-  }
-  ensured = true
-}
 
 // 与前端 src/config.ts 保持一致：日程提醒模板（编号 571）
 const TEMPLATE_ID = '__RPObH0vgTgpDGLCCkXCPbalW06yKBkuLSBGQPKKGk'
@@ -69,7 +77,6 @@ async function subscribe(event) {
     createdAt: Date.now(),
   }
 
-  await ensureTasks()
   // 同一用户同一日期同一页面只保留一条待发送任务，重复点提醒不会重复推
   const existed = await db
     .collection(TASKS)
@@ -85,7 +92,6 @@ async function subscribe(event) {
 }
 
 async function sendDue() {
-  await ensureTasks()
   const today = todayStr()
   const res = await db
     .collection(TASKS)
@@ -98,7 +104,7 @@ async function sendDue() {
 
   for (const task of tasks) {
     try {
-      await cloud.openapi.subscribeMessage.send({
+      await getOpenApi().subscribeMessage.send({
         touser: task._openid,
         templateId: TEMPLATE_ID,
         page: normalizePage(task.page),

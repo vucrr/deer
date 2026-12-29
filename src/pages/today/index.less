@@ -1,0 +1,454 @@
+@import '../../styles/variables.less';
+@import '../../styles/mixins.less';
+
+.today {
+  padding-top: 8px;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+
+  &__offline {
+    margin-bottom: 8px;
+    padding: 7px 12px;
+    border-radius: 12px;
+    background: #FFF3D6;
+  }
+
+  &__offline-text {
+    font-size: 11px;
+    font-weight: 600;
+    color: #9A6B13;
+  }
+
+  &__hero {
+    padding: 14px;
+    background: linear-gradient(150deg, #B8FFFF 0%, #E6FFFF 58%, #FFFFFF 100%);
+  }
+
+  &__hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  &__hero-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__hero-title {
+    display: block;
+    .ellipsis();
+    font-size: 19px;
+    font-weight: 800;
+    color: @aqua-btn-text;
+  }
+
+  &__hero-sub {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: @aqua-ink;
+  }
+
+  &__hero-more {
+    flex: none;
+    font-size: 11px;
+    font-weight: 700;
+    color: @aqua-ink;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.75);
+  }
+
+  &__weather {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.78);
+  }
+
+  &__weather-emoji {
+    flex: none;
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  &__weather-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__weather-main-text {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: @text;
+  }
+
+  &__weather-tip {
+    display: block;
+    margin-top: 3px;
+    font-size: 11px;
+    color: @sub;
+  }
+
+  &__weather-seasonal {
+    font-size: 12px;
+    line-height: 1.55;
+    color: @text;
+  }
+
+  &__days {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  &__day-arrow {
+    width: 28px;
+    height: 44px;
+    flex: none;
+    border-radius: 14px;
+    background: @card;
+    box-shadow: @shadow;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: @aqua-ink;
+
+    &--disabled {
+      opacity: 0.35;
+    }
+  }
+
+  &__day-scroll {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  &__day-chip {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 66px;
+    margin-right: 6px;
+    padding: 6px 8px;
+    border-radius: 14px;
+    background: @card;
+    border: 1px solid @line;
+
+    &--on {
+      background: @grad-aqua;
+      border-color: transparent;
+      box-shadow: 0 8rpx 20rpx rgba(0, 190, 190, 0.24);
+    }
+  }
+
+  &__day-chip-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: @text;
+  }
+
+  &__day-chip--on &__day-chip-title {
+    color: @aqua-btn-text;
+  }
+
+  &__day-chip-date {
+    margin-top: 1px;
+    font-size: 10px;
+    color: @sub;
+  }
+
+  &__day-chip--on &__day-chip-date {
+    color: @aqua-ink;
+  }
+
+  &__section {
+    margin-top: 10px;
+    padding: 12px 14px 14px;
+  }
+
+  &__section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &__section-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: @text;
+  }
+
+  &__section-more {
+    flex: none;
+    font-size: 11px;
+    font-weight: 700;
+    color: @aqua-ink;
+  }
+
+  &__empty-tip {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: @muted;
+  }
+
+  &__plan-list {
+    margin-top: 4px;
+  }
+
+  &__plan-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 9px 0;
+    border-bottom: 1px solid @line;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &--link:active {
+      opacity: 0.8;
+    }
+  }
+
+  &__plan-dot {
+    width: 8px;
+    height: 8px;
+    margin-top: 5px;
+    flex: none;
+    border-radius: 50%;
+    background: @aqua;
+    box-shadow: 0 0 0 2px @tint-2;
+  }
+
+  &__plan-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__plan-text {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: @text;
+  }
+
+  &__plan-address {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    color: @sub;
+  }
+
+  &__plan-nav {
+    flex: none;
+    padding-top: 1px;
+    font-size: 11px;
+    font-weight: 700;
+    color: @aqua-ink;
+  }
+
+  &__hotel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  &__hotel-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__hotel-name {
+    display: block;
+    margin-top: 5px;
+    font-size: 13px;
+    font-weight: 700;
+    color: @text;
+  }
+
+  &__hotel-address {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    color: @sub;
+  }
+
+  &__hotel-action {
+    flex: none;
+    font-size: 11px;
+    font-weight: 700;
+    color: @aqua-ink;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: @tint;
+  }
+
+  &__food-list {
+    margin-top: 4px;
+  }
+
+  &__food {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 0;
+    border-bottom: 1px solid @line;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__food-check {
+    width: 19px;
+    height: 19px;
+    flex: none;
+    border-radius: 50%;
+    border: 1.5px solid #B8E9E9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__food-check-text {
+    font-size: 10px;
+    color: transparent;
+  }
+
+  &__food-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__food-name {
+    display: block;
+    .ellipsis();
+    font-size: 13px;
+    font-weight: 700;
+    color: @text;
+  }
+
+  &__food-meta {
+    display: block;
+    margin-top: 2px;
+    .ellipsis();
+    font-size: 11px;
+    color: @sub;
+  }
+
+  &__food-action {
+    flex: none;
+    font-size: 11px;
+    font-weight: 600;
+    color: @aqua-ink;
+  }
+
+  &__food-add {
+    flex: none;
+    font-size: 10px;
+    font-weight: 700;
+    color: @aqua-btn-text;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: @grad-aqua;
+  }
+
+  &__diary-latest {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: @bg;
+  }
+
+  &__diary-latest-text {
+    font-size: 12px;
+    line-height: 1.5;
+    color: @text;
+  }
+
+  &__diary-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 9px;
+  }
+
+  &__diary-input {
+    flex: 1;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 18px;
+    background: @bg;
+    border: 1px solid @line;
+    font-size: 12px;
+    color: @text;
+  }
+
+  &__placeholder {
+    color: @muted;
+  }
+
+  &__diary-save {
+    flex: none;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 18px;
+    background: @grad-aqua;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__diary-save-text {
+    font-size: 12px;
+    font-weight: 700;
+    color: @aqua-btn-text;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  &__action {
+    flex: 1;
+    padding: 10px 4px;
+    border-radius: 16px;
+    background: @card;
+    box-shadow: @shadow;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &__action-emoji {
+    font-size: 20px;
+    line-height: 1.1;
+  }
+
+  &__action-text {
+    font-size: 11px;
+    font-weight: 700;
+    color: @text;
+  }
+}

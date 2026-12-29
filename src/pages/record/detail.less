@@ -10,3 +10,159 @@
     border: none;
   }
 }
+
+.record-detail {
+  &__entries {
+    margin-top: 4px;
+  }
+
+  &__entry-group {
+    margin-top: 10px;
+
+    &:first-child {
+      margin-top: 6px;
+    }
+  }
+
+  &__group-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  &__group-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: @aqua-ink;
+  }
+
+  &__group-date {
+    font-size: 10px;
+    font-weight: 500;
+    color: @muted;
+  }
+
+  &__group-add {
+    font-size: 10px;
+    font-weight: 600;
+    color: @aqua-ink;
+  }
+
+  &__entry {
+    margin-top: 7px;
+    padding: 9px 10px;
+    border-radius: 12px;
+    background: @bg;
+  }
+
+  &__entry-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__entry-avatar {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    border-radius: 50%;
+    background: linear-gradient(140deg, #00FFFF, #6FD6F5 55%, #FFE8B0);
+
+    &--fallback {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  &__entry-emoji {
+    font-size: 11px;
+  }
+
+  &__entry-author {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: @text;
+  }
+
+  &__entry-time {
+    flex: none;
+    font-size: 10px;
+    color: @muted;
+  }
+
+  &__entry-del {
+    flex: none;
+    font-size: 10px;
+    font-weight: 600;
+    color: #C8554B;
+  }
+
+  &__entry-text {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: @text;
+    white-space: pre-wrap;
+  }
+
+  &__entry-media {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 7px;
+  }
+
+  &__entry-img {
+    width: calc((100% - 10px) / 3);
+    height: 76px;
+    border-radius: 10px;
+  }
+
+  &__entry-video {
+    width: 100%;
+    height: 150px;
+    margin-top: 7px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  &__diaries {
+    margin-top: 4px;
+  }
+
+  &__diary {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid @line;
+
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+  }
+
+  &__diary-date {
+    flex: none;
+    font-size: 10px;
+    color: @muted;
+  }
+
+  &__diary-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: @text;
+  }
+
+  &__diary-audio {
+    flex: none;
+    font-size: 12px;
+  }
+}

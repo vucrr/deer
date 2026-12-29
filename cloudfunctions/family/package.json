@@ -1,0 +1,9 @@
+{
+  "name": "family",
+  "version": "1.0.0",
+  "description": "家庭共享空间与旅行/美食数据访问（云函数 V2 / Node 24）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "5.0.1-beta.2"
+  }
+}

@@ -8,6 +8,11 @@ export default defineAppConfig({
     'pages/plan/detail',
     'pages/record/edit',
     'pages/record/detail',
+    'pages/family/index',
+    'pages/today/index',
+    'pages/entry/edit',
+    'pages/report/index',
+    'pages/diary/index',
     'pages/food/edit',
     'pages/food/detail',
     'pages/poster/index',
@@ -27,6 +32,9 @@ export default defineAppConfig({
   permission: {
     'scope.userLocation': {
       desc: '用于地图选点、目的地打卡和行程地点展示',
+    },
+    'scope.record': {
+      desc: '用于录制旅行语音日记',
     },
   },
   // 目前只用到地图选点；未调用 getLocation，避免多声明「位置信息」类型

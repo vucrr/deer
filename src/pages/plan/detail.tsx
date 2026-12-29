@@ -164,6 +164,21 @@ export default function PlanDetail() {
 
   const goLedger = () => Taro.navigateTo({ url: `/pages/ledger/index?tripId=${trip._id}` })
   const goCheckin = () => Taro.navigateTo({ url: `/pages/checkin/index?tripId=${trip._id}` })
+  const goToday = () => Taro.navigateTo({ url: `/pages/today/index?tripId=${trip._id}` })
+
+  const hotel = trip.hotel && trip.hotel.name ? trip.hotel : null
+  const openHotel = () => {
+    if (!hotel) return
+    if (hotel.latitude && hotel.longitude) {
+      Taro.openLocation({
+        latitude: hotel.latitude,
+        longitude: hotel.longitude,
+        name: hotel.name,
+        address: hotel.address || '',
+        scale: 16,
+      })
+    }
+  }
 
   const subscribeDeparture = () => {
     if (!trip.startDate) {
@@ -555,9 +570,19 @@ export default function PlanDetail() {
         )}
       </View>
 
-      {/* 备注 / 同行人 */}
-      {(trip.note || (trip.companions || []).length > 0) && (
+      {/* 备注 / 同行人 / 住宿 */}
+      {(trip.note || (trip.companions || []).length > 0 || hotel) && (
         <View className="card detail__section">
+          {hotel && (
+            <View className="detail__line" onClick={openHotel}>
+              <Text className="detail__line-label">住宿</Text>
+              <Text className="detail__line-value">
+                {hotel.name}
+                {hotel.address ? ` · ${hotel.address}` : ''}
+              </Text>
+              {!!(hotel.latitude && hotel.longitude) && <Text className="plan-detail__link">地图 ›</Text>}
+            </View>
+          )}
           {(trip.companions || []).length > 0 && (
             <View className="detail__line">
               <Text className="detail__line-label">同行人</Text>
@@ -584,6 +609,13 @@ export default function PlanDetail() {
         <View className="detail__action-btn detail__action-btn--primary" onClick={goFinish}>
           <Text className="detail__action-text">旅行结束，写记录</Text>
         </View>
+        {!!trip.startDate && !isIdea && (
+          <View className="detail__action-row">
+            <View className="detail__action-btn detail__action-btn--ghost" onClick={goToday}>
+              <Text className="detail__action-text detail__action-text--ghost">📅 打开今日模式</Text>
+            </View>
+          </View>
+        )}
         <View className="detail__action-row">
           <View className="detail__action-btn detail__action-btn--ghost" onClick={goEdit}>
             <Text className="detail__action-text detail__action-text--ghost">编辑规划</Text>

@@ -1,0 +1,397 @@
+@import '../../styles/variables.less';
+@import '../../styles/mixins.less';
+
+.report {
+  padding-top: 8px;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+
+  &__years {
+    white-space: nowrap;
+  }
+
+  &__year {
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    padding: 0 14px;
+    margin-right: 7px;
+    border-radius: 15px;
+    background: @card;
+    border: 1px solid @line;
+    font-size: 12px;
+    font-weight: 600;
+    color: @sub;
+
+    &--on {
+      background: @grad-aqua;
+      border-color: transparent;
+      color: @aqua-btn-text;
+    }
+  }
+
+  &__hero {
+    margin-top: 10px;
+    padding: 14px;
+    background: linear-gradient(150deg, #B8FFFF 0%, #E6FFFF 58%, #FFFFFF 100%);
+  }
+
+  &__hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  &__hero-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: @aqua-ink;
+  }
+
+  &__hero-year {
+    display: block;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: 1px;
+    color: @aqua-btn-text;
+  }
+
+  &__hero-sub {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    color: @sub;
+  }
+
+  &__hero-emoji {
+    font-size: 36px;
+  }
+
+  &__stats {
+    display: flex;
+    margin-top: 12px;
+    padding: 10px 0;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.78);
+
+    &--second {
+      margin-top: 6px;
+    }
+  }
+
+  &__stat {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+  }
+
+  &__stat-num {
+    display: block;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: @aqua-ink-2;
+
+    &--money {
+      font-size: 14px;
+    }
+  }
+
+  &__stat-label {
+    font-size: 10px;
+    color: @sub;
+  }
+
+  &__hero-photo {
+    display: block;
+    margin-top: 8px;
+    font-size: 11px;
+    color: @sub;
+  }
+
+  &__poster-btn {
+    .primary-btn(40px, 13px);
+    margin-top: 12px;
+  }
+
+  &__poster-btn-text {
+    font-size: 13px;
+    font-weight: 700;
+    color: @aqua-btn-text;
+  }
+
+  &__section {
+    margin-top: 10px;
+    padding: 12px 14px 14px;
+  }
+
+  &__section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  &__section-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: @text;
+  }
+
+  &__section-sub {
+    font-size: 10px;
+    color: @muted;
+  }
+
+  &__empty-tip {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    color: @muted;
+  }
+
+  &__foods {
+    margin-top: 4px;
+  }
+
+  &__food {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 0;
+    border-bottom: 1px solid @line;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__food-rank {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    border-radius: 8px;
+    background: @grad-aqua;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: @aqua-btn-text;
+  }
+
+  &__food-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__food-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  &__food-name {
+    flex: 1;
+    min-width: 0;
+    .ellipsis();
+    font-size: 13px;
+    font-weight: 700;
+    color: @text;
+  }
+
+  &__food-rating {
+    flex: none;
+    font-size: 11px;
+    font-weight: 700;
+    color: @warn;
+  }
+
+  &__food-meta {
+    display: block;
+    margin-top: 2px;
+    .ellipsis();
+    font-size: 11px;
+    color: @sub;
+  }
+
+  &__food-dish {
+    display: block;
+    margin-top: 2px;
+    .ellipsis();
+    font-size: 11px;
+    font-weight: 600;
+    color: @aqua-ink;
+  }
+
+  &__food-arrow {
+    flex: none;
+    font-size: 15px;
+    color: @muted;
+  }
+
+  &__tag-block {
+    margin-top: 10px;
+  }
+
+  &__tag-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: @sub;
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  &__tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: @tint;
+    color: @aqua-ink;
+
+    &--food {
+      background: #FFF3D6;
+      color: #9A6B13;
+    }
+  }
+
+  &__trips {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed @line;
+  }
+
+  &__trip {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 0;
+  }
+
+  &__trip-title {
+    flex: 1;
+    min-width: 0;
+    .ellipsis();
+    font-size: 12px;
+    font-weight: 600;
+    color: @text;
+  }
+
+  &__trip-meta {
+    flex: none;
+    font-size: 10px;
+    color: @muted;
+  }
+
+  &__keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+  }
+
+  &__keyword {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+    padding: 5px 10px;
+    border-radius: 12px;
+    background: @bg;
+    border: 1px solid @line;
+  }
+
+  &__keyword-text {
+    font-size: 12px;
+    font-weight: 700;
+    color: @aqua-ink;
+  }
+
+  &__keyword-count {
+    font-size: 10px;
+    color: @muted;
+  }
+
+  &__members {
+    margin-top: 4px;
+  }
+
+  &__member {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 0;
+    border-bottom: 1px solid @line;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__avatar {
+    width: 32px;
+    height: 32px;
+    flex: none;
+    border-radius: 50%;
+    background: linear-gradient(140deg, #00FFFF, #6FD6F5 55%, #FFE8B0);
+
+    &--fallback {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  &__avatar-emoji {
+    font-size: 16px;
+  }
+
+  &__member-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__member-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &__member-name {
+    flex: 1;
+    min-width: 0;
+    .ellipsis();
+    font-size: 12px;
+    font-weight: 700;
+    color: @text;
+  }
+
+  &__member-count {
+    flex: none;
+    font-size: 11px;
+    font-weight: 700;
+    color: @aqua-ink;
+  }
+
+  &__member-bar {
+    margin-top: 5px;
+    height: 5px;
+  }
+
+  &__member-detail {
+    display: block;
+    margin-top: 4px;
+    font-size: 10px;
+    color: @muted;
+  }
+}

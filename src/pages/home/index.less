@@ -384,6 +384,92 @@
     color: @aqua-ink;
   }
 
+  // 家庭空间入口与视角切换
+  &__family {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 9px 12px;
+
+    &--empty {
+      justify-content: flex-start;
+    }
+  }
+
+  &__family-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  &__family-icon {
+    flex: none;
+    font-size: 20px;
+  }
+
+  &__family-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__family-name {
+    display: block;
+    .ellipsis();
+    font-size: 14px;
+    font-weight: 800;
+    color: @text;
+  }
+
+  &__family-sub {
+    display: block;
+    margin-top: 1px;
+    .ellipsis();
+    font-size: 11px;
+    color: @sub;
+  }
+
+  &__family-arrow {
+    flex: none;
+    font-size: 16px;
+    color: @muted;
+  }
+
+  &__scope {
+    flex: none;
+    display: flex;
+    padding: 2px;
+    border-radius: 14px;
+    background: @bg;
+    border: 1px solid @line;
+  }
+
+  &__scope-item {
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: @sub;
+
+    &--on {
+      background: @grad-aqua;
+      color: @aqua-btn-text;
+    }
+  }
+
+  &__journey-today {
+    flex: none;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: @tint;
+    font-size: 10px;
+    font-weight: 700;
+    color: @aqua-ink;
+  }
+
   // 那年今日回忆卡片
   &__memory {
     display: flex;

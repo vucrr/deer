@@ -14,8 +14,10 @@
     "dev:weapp": "npm run build:weapp -- --watch"
   },
   "browserslist": [
-    "defaults and fully supports es6-module",
-    "maintained node versions"
+    "iOS >= 9",
+    "Android >= 5",
+    "last 3 versions",
+    "not dead"
   ],
   "author": "",
   "dependencies": {

@@ -3,11 +3,13 @@ import Taro, { useDidShow, useRouter, useShareAppMessage } from '@tarojs/taro'
 import { View, Text, Image, Video, Button } from '@tarojs/components'
 import { fetchTrip, removeTrip, updateTrip } from '@/services/trip'
 import { fetchFoods } from '@/services/food'
+import { fetchFamily } from '@/services/family'
 import { deleteFiles } from '@/services/media'
-import type { FoodEntry, Trip } from '@/services/types'
+import { MEMORY_MESSAGE_TEMPLATE_ID } from '@/config'
+import type { DiaryItem, FoodEntry, Trip, TripContribution } from '@/services/types'
 import { sync } from '@/utils/sync'
 import { budgetTotals, tripCost } from '@/utils/stats'
-import { dateRangeText } from '@/utils/date'
+import { addDays, dateRangeText, formatDot, todayStr } from '@/utils/date'
 import { moneyText } from '@/utils/format'
 import { foodPlaceText, isEaten, mustDishes } from '@/utils/food'
 import { ledgerTotal } from '@/utils/ledger'
@@ -16,15 +18,30 @@ import Empty from '@/components/Empty'
 import Rating from '@/components/Rating'
 import './detail.less'
 
+function timeText(ts?: number): string {
+  if (!ts) return ''
+  const d = new Date(ts)
+  const pad = (n: number) => (n < 10 ? `0${n}` : `${n}`)
+  return `${pad(d.getMonth() + 1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`
+}
+
 export default function RecordDetail() {
   const router = useRouter()
   const tripId = router.params.id || ''
   const [trip, setTrip] = useState<Trip | null>(null)
   const [loaded, setLoaded] = useState(false)
   const [foods, setFoods] = useState<FoodEntry[]>([])
+  const [openid, setOpenid] = useState('')
 
   const loadFoods = () => {
-    sync(async () => setFoods(await fetchFoods()), { loading: false })
+    sync(
+      async () => {
+        const [foodList, family] = await Promise.all([fetchFoods(), fetchFamily()])
+        setFoods(foodList)
+        setOpenid(family.openid)
+      },
+      { loading: false },
+    )
   }
 
   const loadTrip = (id: string) => {
@@ -65,9 +82,89 @@ export default function RecordDetail() {
   const linkedFoods = foods.filter((f) => f.tripId === trip._id && isEaten(f))
   const expenses = trip.expenses || []
   const checkins = [...(trip.checkins || [])].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+  const entries = trip.entries || []
+  const diaries = [...(trip.diaries || [])].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+  const entryDays = Array.from(new Set(entries.map((e) => e.day).filter((d): d is number => !!d))).sort(
+    (a, b) => a - b,
+  )
+  const looseEntries = entries.filter((e) => !e.day)
+  const entryGroups: { day?: number; items: TripContribution[] }[] = [
+    ...entryDays.map((day) => ({ day, items: entries.filter((e) => e.day === day) })),
+    ...(looseEntries.length ? [{ day: undefined, items: looseEntries }] : []),
+  ]
 
   const goLedger = () => Taro.navigateTo({ url: `/pages/ledger/index?tripId=${trip._id}` })
   const goCheckin = () => Taro.navigateTo({ url: `/pages/checkin/index?tripId=${trip._id}` })
+  const goEntryEdit = (day?: number) =>
+    Taro.navigateTo({ url: `/pages/entry/edit?tripId=${trip._id}${day ? `&day=${day}` : ''}` })
+  const goDiary = () => Taro.navigateTo({ url: `/pages/diary/index?tripId=${trip._id}` })
+
+  const removeEntry = async (entry: TripContribution) => {
+    const res = await Taro.showModal({
+      title: '删除这条补充',
+      content: '删除后无法恢复，确定删除吗？',
+      confirmText: '删除',
+      confirmColor: '#D9574D',
+      cancelText: '取消',
+    })
+    if (!res.confirm) return
+    const next = entries.filter((e) => e.id !== entry.id)
+    const ok = await sync(
+      async () => {
+        await updateTrip(trip._id, { entries: next, updatedAt: Date.now() })
+        const files = (entry.media || []).map((m) => m.fileID).filter(Boolean)
+        if (files.length) await deleteFiles(files)
+        setTrip({ ...trip, entries: next })
+        return true
+      },
+      { loading: '删除中', successText: '已删除' },
+    )
+    return ok
+  }
+
+  const previewEntryImage = (entry: TripContribution, fileID: string) => {
+    const urls = (entry.media || []).filter((m) => m.type === 'image').map((m) => m.fileID)
+    Taro.previewImage({ urls, current: fileID })
+  }
+
+  const subscribeReturn = () => {
+    const base = trip.endDate || trip.startDate || todayStr()
+    const sendDate = addDays(base, 7)
+    if (sendDate <= todayStr()) {
+      Taro.showToast({ title: '这趟旅行已经过去一周以上啦', icon: 'none' })
+      return
+    }
+    if (!MEMORY_MESSAGE_TEMPLATE_ID) {
+      Taro.showToast({ title: '订阅消息模板待配置', icon: 'none' })
+      return
+    }
+    sync(
+      async () => {
+        const res = await Taro.requestSubscribeMessage({
+          tmplIds: [MEMORY_MESSAGE_TEMPLATE_ID],
+        } as unknown as Parameters<typeof Taro.requestSubscribeMessage>[0])
+        if (res[MEMORY_MESSAGE_TEMPLATE_ID] !== 'accept') return false
+        const result = await Taro.cloud.callFunction({
+          name: 'memoryPush',
+          data: {
+            action: 'subscribe',
+            type: 'memory',
+            sendDate,
+            title: `旅行回忆 · ${trip.title}`,
+            startDate: trip.startDate || base,
+            destination: trip.city || trip.province || '旅行回忆',
+            content: '旅行结束一周了，来看看这趟回忆',
+            page: `/pages/record/detail?id=${trip._id}`,
+          },
+        })
+        if (!(result.result as any)?.ok) throw new Error('subscribe task failed')
+        return true
+      },
+      { loading: '保存提醒中' },
+    ).then((accepted) => {
+      if (accepted) Taro.showToast({ title: '已开启，一周后提醒你来看这趟回忆', icon: 'none' })
+    })
+  }
   const goAddFood = () => {
     const query = [
       'status=eaten',
@@ -239,6 +336,111 @@ export default function RecordDetail() {
         )}
       </View>
 
+      {/* 家庭共建记录 */}
+      <View className="card detail__section">
+        <View className="detail__section-head">
+          <Text className="detail__section-title">家庭共建{entries.length > 0 ? ` · ${entries.length}` : ''}</Text>
+          <Text className="detail__link" onClick={() => goEntryEdit()}>
+            ＋ 补一条
+          </Text>
+        </View>
+        {entries.length === 0 ? (
+          <Text className="detail__empty-tip">家人都可以补充照片和文字，按天归档进这趟旅行</Text>
+        ) : (
+          <View className="record-detail__entries">
+            {entryGroups.map((group, gi) => (
+              <View className="record-detail__entry-group" key={group.day ?? `loose-${gi}`}>
+                <View className="record-detail__group-head">
+                  <Text className="record-detail__group-title">
+                    {group.day ? `第 ${group.day} 天` : '随手记'}
+                    {group.day && trip.startDate && (
+                      <Text className="record-detail__group-date">
+                        {' '}
+                        · {formatDot(addDays(trip.startDate, group.day - 1))}
+                      </Text>
+                    )}
+                  </Text>
+                  {!!group.day && (
+                    <Text className="record-detail__group-add" onClick={() => goEntryEdit(group.day)}>
+                      ＋ 补这天的
+                    </Text>
+                  )}
+                </View>
+                {group.items.map((entry) => {
+                  const canDelete =
+                    (!!entry.authorOpenid && entry.authorOpenid === openid) ||
+                    (!!trip._openid && trip._openid === openid)
+                  const entryImages = (entry.media || []).filter((m) => m.type === 'image')
+                  const entryVideos = (entry.media || []).filter((m) => m.type === 'video')
+                  return (
+                    <View className="record-detail__entry" key={entry.id}>
+                      <View className="record-detail__entry-head">
+                        {entry.authorAvatar ? (
+                          <Image className="record-detail__entry-avatar" src={entry.authorAvatar} mode="aspectFill" />
+                        ) : (
+                          <View className="record-detail__entry-avatar record-detail__entry-avatar--fallback">
+                            <Text className="record-detail__entry-emoji">🦌</Text>
+                          </View>
+                        )}
+                        <Text className="record-detail__entry-author">{entry.authorName || '家人'}</Text>
+                        <Text className="record-detail__entry-time">{timeText(entry.createdAt)}</Text>
+                        {canDelete && (
+                          <Text className="record-detail__entry-del" onClick={() => removeEntry(entry)}>
+                            删除
+                          </Text>
+                        )}
+                      </View>
+                      {!!entry.text && <Text className="record-detail__entry-text">{entry.text}</Text>}
+                      {entryImages.length > 0 && (
+                        <View className="record-detail__entry-media">
+                          {entryImages.map((m) => (
+                            <Image
+                              key={m.fileID}
+                              className="record-detail__entry-img"
+                              src={m.fileID}
+                              mode="aspectFill"
+                              onClick={() => previewEntryImage(entry, m.fileID)}
+                            />
+                          ))}
+                        </View>
+                      )}
+                      {entryVideos.map((m) => (
+                        <Video key={m.fileID} className="record-detail__entry-video" src={m.fileID} controls objectFit="cover" />
+                      ))}
+                    </View>
+                  )
+                })}
+              </View>
+            ))}
+          </View>
+        )}
+      </View>
+
+      {/* 一句话日记 */}
+      <View className="card detail__section">
+        <View className="detail__section-head">
+          <Text className="detail__section-title">一句话日记{diaries.length > 0 ? ` · ${diaries.length}` : ''}</Text>
+          <Text className="detail__link" onClick={goDiary}>
+            {diaries.length > 0 ? '全部 / 语音 ›' : '＋ 写一句'}
+          </Text>
+        </View>
+        {diaries.length === 0 ? (
+          <Text className="detail__empty-tip">旅行中的一句话或语音，都是以后回看的线索</Text>
+        ) : (
+          <View className="record-detail__diaries">
+            {diaries.slice(0, 4).map((d: DiaryItem) => (
+              <View className="record-detail__diary" key={d.id} onClick={goDiary}>
+                <Text className="record-detail__diary-date">{d.date?.replace(/-/g, '.') || ''}</Text>
+                <Text className="record-detail__diary-text">
+                  {d.text || (d.audio ? `🎙 语音 ${d.duration || 0}″` : '')}
+                </Text>
+                {!!d.audio && <Text className="record-detail__diary-audio">🎙</Text>}
+              </View>
+            ))}
+          </View>
+        )}
+      </View>
+
       {/* 游记 */}
       {!!trip.content && (
         <View className="card detail__section">
@@ -316,8 +518,13 @@ export default function RecordDetail() {
 
       {/* 操作区 */}
       <View className="detail__actions">
-        <View className="detail__action-btn detail__action-btn--ghost" onClick={goPoster}>
-          <Text className="detail__action-text detail__action-text--ghost">🖼 生成分享长图</Text>
+        <View className="detail__action-row">
+          <View className="detail__action-btn detail__action-btn--ghost" onClick={subscribeReturn}>
+            <Text className="detail__action-text detail__action-text--ghost">🔔 一周后提醒回忆</Text>
+          </View>
+          <View className="detail__action-btn detail__action-btn--ghost" onClick={goPoster}>
+            <Text className="detail__action-text detail__action-text--ghost">🖼 生成分享长图</Text>
+          </View>
         </View>
         <View className="detail__action-row">
           <View className="detail__action-btn detail__action-btn--ghost" onClick={goEdit}>

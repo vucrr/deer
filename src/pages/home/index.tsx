@@ -4,6 +4,7 @@ import { View, Text, Image, Input, Button, ScrollView } from '@tarojs/components
 import { fetchTrips } from '@/services/trip'
 import { fetchUser, saveUser } from '@/services/user'
 import { fetchFoods } from '@/services/food'
+import { fetchFamily, updateMemberProfile, type FamilyInfo } from '@/services/family'
 import { uploadFile } from '@/services/media'
 import { MEMORY_MESSAGE_TEMPLATE_ID } from '@/config'
 import { DEFAULT_PROFILE, type FoodEntry, type Trip, type UserProfile } from '@/services/types'
@@ -28,23 +29,32 @@ export default function Home() {
   const [trips, setTrips] = useState<Trip[] | null>(null)
   const [profile, setProfile] = useState<UserProfile | null>(null)
   const [foods, setFoods] = useState<FoodEntry[]>([])
+  const [familyInfo, setFamilyInfo] = useState<FamilyInfo | null>(null)
+  const [viewMode, setViewMode] = useState<'family' | 'mine'>('family')
   const [sheetOpen, setSheetOpen] = useState(false)
   const [draft, setDraft] = useState<ProfileDraft>({ avatarUrl: '', nickname: '', motto: '' })
 
   const loadTrips = () => sync(async () => setTrips(await fetchTrips()))
   const loadProfile = () => sync(async () => setProfile(await fetchUser()))
   const loadFoods = () => sync(async () => setFoods(await fetchFoods()), { loading: false })
+  const loadFamily = () => sync(async () => setFamilyInfo(await fetchFamily()), { loading: false })
 
   useDidShow(() => {
     loadTrips()
     loadProfile()
     loadFoods()
+    loadFamily()
   })
 
-  const list = trips || []
+  const family = familyInfo?.family || null
+  const openid = familyInfo?.openid || ''
+  const effectiveView = family ? viewMode : 'family'
+  const allTrips = trips || []
+  const list = effectiveView === 'mine' ? allTrips.filter((t) => t._openid === openid) : allTrips
+  const viewFoods = effectiveView === 'mine' ? foods.filter((f) => f._openid === openid) : foods
   const stats = getStats(list)
-  const foodStats = getFoodStats(foods)
-  const memory = todayMemory(list, foods)
+  const foodStats = getFoodStats(viewFoods)
+  const memory = todayMemory(list, viewFoods)
   const display = profile || DEFAULT_PROFILE
 
   const plannedTrips = sortPlans(list.filter((t) => t.type === 'planned'))
@@ -80,6 +90,8 @@ export default function Home() {
         }
         const next: UserProfile = { _id: profile?._id, nickname, motto, avatarUrl }
         await saveUser(next)
+        // 同步更新家庭里的成员昵称/头像，未加入家庭时云函数直接返回成功
+        await updateMemberProfile({ nickname, avatarUrl })
         setProfile(next)
         return true
       },
@@ -140,6 +152,9 @@ export default function Home() {
   const goRecordTab = () => Taro.switchTab({ url: '/pages/record/index' })
   const goFoodTab = () => Taro.switchTab({ url: '/pages/food/index' })
   const goFoodEdit = () => Taro.navigateTo({ url: '/pages/food/edit' })
+  const goFamily = () => Taro.navigateTo({ url: '/pages/family/index' })
+  const goReport = () => Taro.navigateTo({ url: '/pages/report/index' })
+  const goToday = (id: string) => Taro.navigateTo({ url: `/pages/today/index?tripId=${id}` })
 
   return (
     <View className="page page--tab home">
@@ -160,6 +175,42 @@ export default function Home() {
           <Text className="home__setting-icon">⚙️</Text>
         </View>
       </View>
+
+      {/* 家庭空间入口 + 全家/我的切换 */}
+      {family ? (
+        <View className="card home__family">
+          <View className="home__family-main" onClick={goFamily}>
+            <Text className="home__family-icon">🏡</Text>
+            <View className="home__family-text">
+              <Text className="home__family-name">{family.name}</Text>
+              <Text className="home__family-sub">{(familyInfo?.members || []).length} 位成员 · 管理家庭 ›</Text>
+            </View>
+          </View>
+          <View className="home__scope">
+            <Text
+              className={`home__scope-item ${effectiveView === 'family' ? 'home__scope-item--on' : ''}`}
+              onClick={() => setViewMode('family')}
+            >
+              全家
+            </Text>
+            <Text
+              className={`home__scope-item ${effectiveView === 'mine' ? 'home__scope-item--on' : ''}`}
+              onClick={() => setViewMode('mine')}
+            >
+              我的
+            </Text>
+          </View>
+        </View>
+      ) : (
+        <View className="card home__family home__family--empty" onClick={goFamily}>
+          <Text className="home__family-icon">👨‍👩‍👧</Text>
+          <View className="home__family-text">
+            <Text className="home__family-name">创建 / 加入家庭</Text>
+            <Text className="home__family-sub">和家人一起规划、记录、回忆旅途</Text>
+          </View>
+          <Text className="home__family-arrow">›</Text>
+        </View>
+      )}
 
       {/* 统计面板 */}
       <View className="card home__stats">
@@ -257,6 +308,17 @@ export default function Home() {
             <View className="home__journey-top">
               <Text className="home__journey-title">{nextTrip.title}</Text>
               <Text className="home__journey-date">{planDateText(nextTrip)}</Text>
+              {!!nextTrip.startDate && (
+                <Text
+                  className="home__journey-today"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    goToday(nextTrip._id)
+                  }}
+                >
+                  今日模式 ›
+                </Text>
+              )}
             </View>
             {(nextBudget.planned > 0 || nextChecklist.length > 0) && (
               <View className="home__metas">
@@ -345,10 +407,13 @@ export default function Home() {
 
       <View className="home__links">
         <Text className="home__link" onClick={goPlanTab}>
-          查看全部规划 ›
+          全部规划 ›
         </Text>
         <Text className="home__link" onClick={goRecordTab}>
-          查看全部记录 ›
+          全部记录 ›
+        </Text>
+        <Text className="home__link" onClick={goReport}>
+          年度报告 ›
         </Text>
       </View>
 

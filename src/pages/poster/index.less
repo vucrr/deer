@@ -14,11 +14,19 @@
     overflow: hidden;
     box-shadow: @shadow;
     background: @card;
+
+    &--tall {
+      height: 618px;
+    }
   }
 
   &__canvas {
     width: 335px;
     height: 540px;
+
+    &--tall {
+      height: 618px;
+    }
   }
 
   &__actions {
@@ -56,10 +64,6 @@
       font-size: 13px;
       color: @aqua-ink;
     }
-  }
-
-  &__shar-btn {
-    line-height: 1;
   }
 
   &__tip {
