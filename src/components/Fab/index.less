@@ -1,0 +1,32 @@
+@import '../../styles/variables.less';
+
+.fab {
+  position: fixed;
+  right: 16px;
+  bottom: calc(26px + env(safe-area-inset-bottom));
+  z-index: 20;
+  height: 46px;
+  padding: 0 18px;
+  border-radius: 23px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: @aqua-btn-text;
+  background: @grad-aqua;
+  box-shadow: 0 20rpx 44rpx rgba(0, 200, 200, 0.42);
+
+  &--raised {
+    bottom: calc(78px + env(safe-area-inset-bottom));
+  }
+
+  &__icon {
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  &__text {
+    font-size: 14px;
+    font-weight: 800;
+  }
+}

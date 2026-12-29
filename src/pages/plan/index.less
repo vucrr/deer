@@ -1,0 +1,142 @@
+@import '../../styles/variables.less';
+@import '../../styles/mixins.less';
+
+.plan {
+  &__search {
+    margin-top: 4px;
+  }
+
+  &__placeholder {
+    color: @muted;
+  }
+
+  &__list {
+    padding-bottom: 12px;
+  }
+
+  &__card {
+    position: relative;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+
+  &__cover {
+    height: 112px;
+  }
+
+  &__status {
+    position: absolute; /* 叠在封面左上角的状态胶囊 */
+    top: 10px;
+    left: 10px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+
+    &--idea {
+      background: rgba(255, 248, 230, 0.94);
+    }
+  }
+
+  &__status-text {
+    font-size: 10px;
+    font-weight: 700;
+    color: @aqua-ink;
+  }
+
+  &__status--idea &__status-text {
+    color: #7A6A45;
+  }
+
+  &__badge {
+    position: absolute; /* 叠在封面右上角的倒计时胶囊 */
+    top: 10px;
+    right: 10px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: @grad-aqua;
+    box-shadow: 0 8rpx 20rpx rgba(0, 150, 150, 0.22);
+  }
+
+  &__badge-text {
+    font-size: 11px;
+    font-weight: 700;
+    color: @aqua-btn-text;
+  }
+
+  &__body {
+    padding: 10px 14px 12px;
+  }
+
+  &__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  &__title {
+    flex: 1;
+    min-width: 0;
+    .ellipsis();
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  &__date {
+    flex: none;
+    font-size: 11px;
+    color: @sub;
+  }
+
+  &__metas {
+    display: flex;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  &__meta {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__meta-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+
+  &__meta-label {
+    font-size: 11px;
+    color: @sub;
+  }
+
+  &__meta-value {
+    font-size: 11px;
+    font-weight: 700;
+    color: @text;
+  }
+
+  &__meta-total {
+    font-weight: 500;
+    color: @muted;
+  }
+
+  &__idea-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  &__spend-label {
+    font-size: 11px;
+    color: @sub;
+  }
+
+  &__spend-value {
+    font-size: 13px;
+    font-weight: 800;
+    color: @text;
+  }
+}

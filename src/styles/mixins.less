@@ -1,0 +1,96 @@
+@import './variables.less';
+
+// 白色圆角卡片
+.card(@radius: 20px) {
+  background: @card;
+  border-radius: @radius;
+  box-shadow: @shadow;
+}
+
+.ellipsis() {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.clamp(@lines: 2) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: @lines;
+  overflow: hidden;
+}
+
+// 进度条轨道
+.bar(@h: 6px) {
+  height: @h;
+  border-radius: @h * 0.5;
+  background: @tint;
+  overflow: hidden;
+}
+
+// 进度条填充
+.bar-fill(@h: 6px) {
+  display: block;
+  height: 100%;
+  border-radius: @h * 0.5;
+  background: @grad-aqua-soft;
+}
+
+// 小胶囊标签
+.chip(@fs: 10px, @py: 3px, @px: 8px) {
+  display: inline-flex;
+  align-items: center;
+  font-size: @fs;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: @py @px;
+  border-radius: 999px;
+  background: @tint;
+  color: @aqua-ink;
+}
+
+// 青色主按钮（aqua 底 + 深青文字）
+.primary-btn(@h: 42px, @fs: 13px) {
+  height: @h;
+  border-radius: @h * 0.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: @fs;
+  font-weight: 700;
+  color: @aqua-btn-text;
+  background: @grad-aqua;
+  box-shadow: 0 12rpx 32rpx rgba(0, 210, 210, 0.32);
+}
+
+.ghost-btn(@h: 40px, @fs: 13px) {
+  height: @h;
+  border-radius: @h * 0.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: @fs;
+  font-weight: 700;
+  color: @aqua-ink;
+  background: @card;
+  border: 1px solid #B8F5F5;
+}
+
+// 表单行（左标签右内容）
+.form-row(@gap: 12px) {
+  display: flex;
+  align-items: center;
+  gap: @gap;
+  min-height: 44px;
+  padding: 10px 0;
+  border-bottom: 1px solid @line;
+}
+
+.section-title() {
+  font-size: 16px;
+  font-weight: 800;
+  color: @text;
+  letter-spacing: 0.2px;
+}

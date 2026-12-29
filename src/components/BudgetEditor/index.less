@@ -1,0 +1,101 @@
+@import '../../styles/variables.less';
+
+.budget-editor {
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 0;
+    border-bottom: 1px solid @line;
+  }
+
+  &__cat {
+    width: 44px;
+    flex: none;
+    font-size: 13px;
+    font-weight: 700;
+    color: @text;
+  }
+
+  &__field {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 34px;
+    padding: 0 8px;
+    border-radius: 12px;
+    background: @bg;
+  }
+
+  &__prefix {
+    font-size: 11px;
+    color: @sub;
+    flex: none;
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    height: 34px;
+    font-size: 13px;
+    font-weight: 600;
+    color: @text;
+    text-align: right;
+  }
+
+  &__placeholder {
+    color: @muted;
+    font-weight: 400;
+  }
+
+  &__remove {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    border-radius: 50%;
+    background: @bg;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__remove-icon {
+    font-size: 14px;
+    color: @muted;
+    line-height: 1;
+  }
+
+  &__total {
+    padding: 10px 0 2px;
+    text-align: right;
+  }
+
+  &__total-text {
+    font-size: 12px;
+    color: @sub;
+  }
+
+  &__total-num {
+    font-size: 14px;
+    font-weight: 800;
+    color: @aqua-ink;
+  }
+
+  &__cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  &__cat-chip {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: @bg;
+    border: 1px solid @line;
+    color: @sub;
+  }
+}

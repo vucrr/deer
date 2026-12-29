@@ -1,0 +1,518 @@
+@import '../../styles/variables.less';
+@import '../../styles/mixins.less';
+
+.home {
+  &__profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 2px 4px;
+  }
+
+  &__avatar {
+    width: 46px;
+    height: 46px;
+    flex: none;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 8rpx 24rpx rgba(0, 190, 190, 0.28);
+    background: linear-gradient(140deg, #00FFFF, #6FD6F5 55%, #FFE8B0);
+
+    &--fallback {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  &__avatar-emoji {
+    font-size: 24px;
+  }
+
+  &__who {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__name {
+    display: block;
+    .ellipsis();
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+  }
+
+  &__motto {
+    display: block;
+    margin-top: 2px;
+    .ellipsis();
+    font-size: 12px;
+    color: @sub;
+  }
+
+  &__setting {
+    width: 34px;
+    height: 34px;
+    flex: none;
+    border-radius: 50%;
+    background: @card;
+    box-shadow: @shadow;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__setting-icon {
+    font-size: 16px;
+  }
+
+  &__stats {
+    display: flex;
+    padding: 11px 4px;
+    margin-top: 10px;
+  }
+
+  &__stat {
+    flex: 1;
+    text-align: center;
+    position: relative;
+
+    & + &::before {
+      content: '';
+      position: absolute; /* 统计项之间的分隔竖线，绝对定位贴边 */
+      left: 0;
+      top: 5px;
+      bottom: 5px;
+      width: 1px;
+      background: @line;
+    }
+  }
+
+  &__stat-num {
+    display: block;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    line-height: 1.2;
+  }
+
+  &__stat-unit {
+    font-size: 11px;
+    font-weight: 600;
+    color: @aqua-ink;
+  }
+
+  &__stat-label {
+    font-size: 11px;
+    color: @sub;
+  }
+
+  &__map {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 10px 14px;
+  }
+
+  &__map-thumb {
+    width: 100px;
+    height: 80px;
+    flex: none;
+    border-radius: 14px;
+    background: @bg;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__map-img {
+    width: 96px;
+    height: 76px;
+  }
+
+  &__map-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__map-title {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  &__map-num-row {
+    display: flex;
+    align-items: baseline;
+    margin-top: 2px;
+  }
+
+  &__map-num {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  &__map-total {
+    font-size: 12px;
+    font-weight: 600;
+    color: @sub;
+  }
+
+  &__map-sub {
+    display: block;
+    margin: 1px 0 6px;
+    font-size: 11px;
+    color: @sub;
+  }
+
+  &__journey {
+    margin-top: 10px;
+    overflow: hidden;
+  }
+
+  &__journey-cover {
+    height: 100px;
+  }
+
+  &__journey-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: @grad-aqua;
+    box-shadow: 0 8rpx 20rpx rgba(0, 150, 150, 0.22);
+  }
+
+  &__journey-badge-text {
+    font-size: 11px;
+    font-weight: 700;
+    color: @aqua-btn-text;
+  }
+
+  &__journey-body {
+    padding: 10px 14px 12px;
+  }
+
+  &__journey-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  &__journey-title {
+    flex: 1;
+    min-width: 0;
+    .ellipsis();
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  &__journey-date {
+    flex: none;
+    font-size: 11px;
+    color: @sub;
+  }
+
+  &__metas {
+    display: flex;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  &__meta {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__meta-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+
+  &__meta-label {
+    font-size: 11px;
+    color: @sub;
+  }
+
+  &__meta-value {
+    font-size: 11px;
+    font-weight: 700;
+    color: @text;
+  }
+
+  &__meta-total {
+    font-weight: 500;
+    color: @muted;
+  }
+
+  &__empty-plan {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+    padding: 16px 14px;
+  }
+
+  &__empty-plan-text {
+    font-size: 13px;
+    color: @sub;
+  }
+
+  &__empty-plan-arrow {
+    font-size: 18px;
+    color: @muted;
+    line-height: 1;
+  }
+
+  // 横向滑动：3 张卡片排一排，超出屏宽的滑动查看
+  &__recent {
+    white-space: nowrap;
+  }
+
+  &__mini {
+    display: inline-block;
+    width: 150px;
+    margin-right: 10px;
+    vertical-align: top;
+    white-space: normal;
+    overflow: hidden;
+    border-radius: 16px;
+  }
+
+  &__mini-cover {
+    height: 78px;
+  }
+
+  &__mini-body {
+    padding: 8px 10px 9px;
+  }
+
+  &__mini-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  &__mini-title {
+    flex: 1;
+    min-width: 0;
+    .ellipsis();
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  &__mini-star {
+    flex: none;
+    font-size: 11px;
+    font-weight: 700;
+    color: @warn;
+  }
+
+  &__mini-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 3px;
+  }
+
+  &__mini-date {
+    font-size: 10px;
+    color: @sub;
+  }
+
+  &__mini-photo {
+    font-size: 10px;
+    color: @sub;
+  }
+
+  &__empty-recent {
+    padding: 0 8px;
+  }
+
+  &__cta {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  &__cta-btn {
+    flex: 1;
+    height: 42px;
+    border-radius: 21px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &--primary {
+      background: @grad-aqua;
+      box-shadow: 0 12rpx 32rpx rgba(0, 210, 210, 0.32);
+    }
+
+    &--ghost {
+      background: @card;
+      border: 1.5px solid #B8F5F5;
+    }
+  }
+
+  &__cta-text {
+    font-size: 13px;
+    font-weight: 700;
+    color: @aqua-btn-text;
+
+    &--ghost {
+      color: @aqua-ink;
+    }
+  }
+
+  &__links {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    padding: 0 4px;
+  }
+
+  &__link {
+    font-size: 12px;
+    font-weight: 600;
+    color: @aqua-ink;
+  }
+
+  // 编辑个人信息底部弹层
+  &__sheet {
+    position: fixed; /* 全屏弹层遮罩与面板，无法进入页面文档流 */
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  &__sheet-mask {
+    position: absolute; /* 弹层遮罩铺满全屏 */
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background: rgba(15, 38, 38, 0.45);
+  }
+
+  &__sheet-panel {
+    position: relative;
+    z-index: 1;
+    background: @card;
+    border-radius: 22px 22px 0 0;
+    padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
+  }
+
+  &__sheet-title {
+    display: block;
+    font-size: 16px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  &__sheet-row {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    border-bottom: 1px solid @line;
+  }
+
+  &__sheet-label {
+    width: 52px;
+    flex: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: @sub;
+  }
+
+  &__sheet-avatar-btn {
+    margin: 0 0 0 auto;
+    padding: 0;
+    height: 40px;
+    line-height: 40px;
+    background: transparent;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    &::after {
+      border: none;
+    }
+  }
+
+  &__sheet-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+
+  &__sheet-avatar-hint {
+    font-size: 13px;
+    font-weight: 600;
+    color: @aqua-ink;
+  }
+
+  &__sheet-input {
+    flex: 1;
+    height: 44px;
+    font-size: 14px;
+    font-weight: 600;
+    color: @text;
+    text-align: right;
+  }
+
+  &__sheet-placeholder {
+    color: @muted;
+    font-weight: 400;
+  }
+
+  &__sheet-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  &__sheet-cancel,
+  &__sheet-save {
+    flex: 1;
+    height: 42px;
+    border-radius: 21px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__sheet-cancel {
+    background: @bg;
+  }
+
+  &__sheet-save {
+    background: @grad-aqua;
+    box-shadow: 0 12rpx 32rpx rgba(0, 210, 210, 0.32);
+  }
+
+  &__sheet-cancel-text {
+    font-size: 13px;
+    font-weight: 700;
+    color: @sub;
+  }
+
+  &__sheet-save-text {
+    font-size: 13px;
+    font-weight: 700;
+    color: @aqua-btn-text;
+  }
+}

@@ -1,0 +1,310 @@
+@import './styles/variables.less';
+@import './styles/mixins.less';
+
+page {
+  background: @bg;
+  color: @text;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 0 16px 32px;
+  background: @bg;
+}
+
+.page--with-fab {
+  padding-bottom: 110px;
+}
+
+// 页面底部安全区留白（tab 页用）
+.page--tab {
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  // 顶部 aqua 渐变，和 aqua 导航栏无缝衔接，往下过渡到页面底色
+  background: linear-gradient(180deg, #A6FBFB 0px, #CFFEFE 180px, @bg 340px) no-repeat;
+}
+
+view,
+text,
+image,
+input,
+textarea,
+scroll-view {
+  box-sizing: border-box;
+}
+
+.card {
+  background: @card;
+  border-radius: 20px;
+  box-shadow: 0 16rpx 48rpx rgba(0, 180, 180, 0.10);
+}
+
+// 封面容器：有图显示图，无图显示渐变占位
+.cover {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(150deg, #BFF7F7 0%, #E6FFFF 55%, #FFFFFF 100%);
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__emoji {
+    font-size: 34px;
+    opacity: 0.75;
+  }
+}
+
+// 通用搜索框
+.search-box {
+  height: 38px;
+  border-radius: 19px;
+  background: @card;
+  box-shadow: @shadow;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 14px;
+
+  &__icon {
+    font-size: 13px;
+    color: @muted;
+  }
+
+  &__input {
+    flex: 1;
+    height: 100%;
+    font-size: 13px;
+    color: @text;
+  }
+}
+
+// 胶囊筛选行
+.chip-scroll {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 11px;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+
+.filter-chip {
+  flex: none;
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 15px;
+  background: @card;
+  border: 1px solid @line;
+  font-size: 12px;
+  font-weight: 600;
+  color: @sub;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &--active {
+    background: @grad-aqua;
+    border-color: transparent;
+    color: @aqua-btn-text;
+    box-shadow: 0 8rpx 24rpx rgba(0, 210, 210, 0.28);
+  }
+}
+
+// 进度条
+.progress {
+  height: 6px;
+  border-radius: 3px;
+  background: @tint;
+  overflow: hidden;
+
+  &__fill {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    background: @grad-aqua-soft;
+  }
+}
+
+// 标签行
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.tag {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: @tint;
+  color: @aqua-ink;
+}
+
+// 表单卡片与表单行（新建/编辑页共用）
+.form-card {
+  margin-top: 12px;
+  padding: 2px 14px 12px;
+  .card(20px);
+}
+
+.form-card__title {
+  display: block;
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 800;
+  color: @text;
+}
+
+.form-card__tip {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: @muted;
+}
+
+.form-card__body {
+  margin-top: 10px;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 0;
+  border-bottom: 1px solid @line;
+
+  &__label {
+    width: 74px;
+    flex: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: @sub;
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    height: 32px;
+    font-size: 14px;
+    font-weight: 600;
+    color: @text;
+    text-align: right;
+  }
+
+  &__value {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    color: @text;
+    text-align: right;
+
+    &--placeholder {
+      font-weight: 400;
+      color: @muted;
+    }
+  }
+
+  &__arrow {
+    flex: none;
+    font-size: 16px;
+    color: @muted;
+    line-height: 1;
+  }
+}
+
+.form-placeholder {
+  color: @muted;
+  font-weight: 400;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 96px;
+  padding: 10px 12px;
+  margin-top: 8px;
+  border-radius: 12px;
+  background: @bg;
+  font-size: 13px;
+  line-height: 1.6;
+  color: @text;
+}
+
+.textarea-placeholder {
+  color: @muted;
+}
+
+// 分段选择
+.seg {
+  display: flex;
+  gap: 8px;
+
+  &__item {
+    flex: 1;
+    height: 36px;
+    border-radius: 18px;
+    background: @bg;
+    border: 1px solid @line;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: @sub;
+
+    &--active {
+      background: @grad-aqua;
+      border-color: transparent;
+      color: @aqua-btn-text;
+      box-shadow: 0 8rpx 20rpx rgba(0, 210, 210, 0.26);
+    }
+  }
+}
+
+// 页面底部主操作按钮
+.save-bar {
+  margin-top: 18px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+
+  &__btn {
+    .primary-btn(46px, 15px);
+    border-radius: 23px;
+  }
+}
+
+// 区块标题
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 14px 2px 8px;
+
+  &__title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+
+  &__more {
+    font-size: 12px;
+    font-weight: 500;
+    color: @aqua-ink;
+  }
+}

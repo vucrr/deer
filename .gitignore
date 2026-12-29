@@ -1,4 +1,7 @@
 dist/
+.temp/
+.swc/
+lib/
 node_modules/
 .DS_Store
 .mini-ide/
@@ -7,4 +10,3 @@ node_modules/
 project.private.config.json
 mini.project.json
 project.config.json
-

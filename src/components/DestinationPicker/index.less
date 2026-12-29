@@ -1,0 +1,37 @@
+@import '../../styles/variables.less';
+
+.dest-picker {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 0;
+  border-bottom: 1px solid @line;
+
+  &__label {
+    width: 74px;
+    flex: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: @sub;
+  }
+
+  &__value {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    color: @text;
+    text-align: right;
+
+    &--placeholder {
+      font-weight: 400;
+      color: @muted;
+    }
+  }
+
+  &__arrow {
+    margin-left: 6px;
+    font-size: 16px;
+    color: @muted;
+    line-height: 1;
+  }
+}

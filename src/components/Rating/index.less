@@ -1,0 +1,25 @@
+@import '../../styles/variables.less';
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+
+  &__star {
+    color: #D8E6E6;
+    line-height: 1;
+
+    &--on {
+      color: @warn;
+    }
+  }
+
+  &--sm &__star {
+    font-size: 12px;
+  }
+
+  &--md &__star {
+    font-size: 24px;
+    padding: 2px;
+  }
+}

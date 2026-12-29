@@ -1,39 +1,17 @@
 {
-    "appid": "wx9c1673b4c59cc9e8",
-    "compileType": "miniprogram",
-    "libVersion": "3.0.0",
-    "packOptions": {
-        "ignore": [],
-        "include": []
-    },
-    "setting": {
-        "coverView": true,
-        "es6": true,
-        "postcss": true,
-        "minified": true,
-        "enhance": true,
-        "showShadowRootInWxmlPanel": true,
-        "packNpmRelationList": [],
-        "babelSetting": {
-            "ignore": [],
-            "disablePlugins": [],
-            "outputPath": ""
-        },
-        "condition": false,
-        "uglifyFileName": true,
-        "compileWorklet": false,
-        "uploadWithSourceMap": true,
-        "packNpmManually": false,
-        "minifyWXSS": true,
-        "minifyWXML": true,
-        "localPlugins": false,
-        "disableUseStrict": false,
-        "useCompilerPlugins": false
-    },
-    "condition": {},
-    "editorSetting": {
-        "tabIndent": "insertSpaces",
-        "tabSize": 4
-    },
-    "simulatorPluginLibVersion": {}
+  "miniprogramRoot": "./dist",
+  "projectname": "deer",
+  "description": "记录和小鹿的游记",
+  "appid": "wx9c1673b4c59cc9e8",
+  "setting": {
+    "urlCheck": true,
+    "es6": false,
+    "enhance": false,
+    "compileHotReLoad": false,
+    "postcss": false,
+    "minified": false
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.0.0",
+  "condition": {}
 }

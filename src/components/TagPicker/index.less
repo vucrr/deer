@@ -1,0 +1,64 @@
+@import '../../styles/variables.less';
+
+.tag-picker {
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  &__chip {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: @bg;
+    border: 1px solid @line;
+    color: @sub;
+
+    &--on {
+      background: @grad-aqua;
+      border-color: transparent;
+      color: @aqua-btn-text;
+      box-shadow: 0 8rpx 20rpx rgba(0, 210, 210, 0.26);
+    }
+  }
+
+  &__custom {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  &__input {
+    flex: 1;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 17px;
+    background: @bg;
+    border: 1px solid @line;
+    font-size: 12px;
+    color: @text;
+  }
+
+  &__placeholder {
+    color: @muted;
+  }
+
+  &__add {
+    height: 34px;
+    padding: 0 15px;
+    border-radius: 17px;
+    background: @tint;
+    display: flex;
+    align-items: center;
+  }
+
+  &__add-text {
+    font-size: 12px;
+    font-weight: 700;
+    color: @aqua-ink;
+  }
+}

@@ -1,0 +1,12 @@
+@import '../../styles/detail.less';
+
+// 分享按钮复用 ghost 按钮样式，需要清掉原生 button 的默认边距和边框
+.detail__share-btn {
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+
+  &::after {
+    border: none;
+  }
+}

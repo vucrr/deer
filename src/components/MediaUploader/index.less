@@ -1,0 +1,92 @@
+@import '../../styles/variables.less';
+
+.media-uploader {
+  &__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  &__tile,
+  &__add {
+    position: relative;
+    width: calc((100% - 12px) / 3);
+    height: 88px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__video {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(140deg, #0F3F44, #1C6B70);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  &__play {
+    font-size: 18px;
+    color: #FFFFFF;
+  }
+
+  &__video-label {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  &__remove {
+    position: absolute; /* 覆盖在缩略图右上角的删除角标，无法进入文档流 */
+    top: 4px;
+    right: 4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(10, 40, 40, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__remove-icon {
+    font-size: 13px;
+    color: #FFFFFF;
+    line-height: 1;
+  }
+
+  &__add {
+    border: 1.5px dashed #A8ECEC;
+    background: @bg;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  &__add-icon {
+    font-size: 20px;
+    color: @aqua-ink;
+    line-height: 1;
+  }
+
+  &__add-text {
+    font-size: 10px;
+    color: @sub;
+  }
+
+  &__tip {
+    display: block;
+    margin-top: 6px;
+    font-size: 11px;
+    color: @muted;
+  }
+}
