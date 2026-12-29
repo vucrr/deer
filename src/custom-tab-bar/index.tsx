@@ -50,7 +50,7 @@ function routeIndexOf(route?: string): number {
   }
 }
 
-/** 自定义底部导航：图标 30px、文字 12px，原生 tabBar 无法调整字号所以改用自定义组件 */
+/** 自定义底部导航：图标 18px、文字 12px，原生 tabBar 无法调整字号所以改用自定义组件 */
 export default function CustomTabBar() {
   const [selected, setSelected] = useState(() => routeIndexOf())
 
