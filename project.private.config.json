@@ -10,8 +10,8 @@
         "miniprogram": {
             "list": [
                 {
-                    "name": "我的页面",
-                    "pathName": "pages/mine/mine",
+                    "name": "首页",
+                    "pathName": "pages/home/index",
                     "query": "",
                     "launchMode": "default",
                     "scene": null
@@ -22,9 +22,16 @@
                     "query": "",
                     "launchMode": "default",
                     "scene": null
+                },
+                {
+                    "name": "记录",
+                    "pathName": "pages/record/index",
+                    "query": "",
+                    "launchMode": "default",
+                    "scene": null
                 }
             ]
         }
     },
-    "libVersion": "2.32.1"
+    "libVersion": "2.32.3"
 }

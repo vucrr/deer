@@ -1,12 +1,10 @@
 {
-  "pages": [
-    "pages/home/index",
-    "pages/sightsee/index",
-    "pages/record/index"
-  ],
+  "pages": ["pages/home/index", "pages/record/index", "pages/sightsee/index"],
   "tabBar": {
-    "color": "#707070",
+    "color": "#999999",
     "selectedColor": "#06d5c0",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
     "list": [
       {
         "pagePath": "pages/home/index",
@@ -15,26 +13,34 @@
         "text": "首页"
       },
       {
-        "pagePath": "pages/sightsee/index",
-        "selectedIconPath": "./static/images/sightsee-select.png",
-        "iconPath": "./static/images/sightsee.png",
-        "text": "游记"
-      },
-      {
         "pagePath": "pages/record/index",
         "selectedIconPath": "./static/images/record-select.png",
         "iconPath": "./static/images/record.png",
         "text": "记录"
+      },
+      {
+        "pagePath": "pages/sightsee/index",
+        "selectedIconPath": "./static/images/sightsee-select.png",
+        "iconPath": "./static/images/sightsee.png",
+        "text": "规划"
       }
     ]
   },
   "window": {
     "backgroundTextStyle": "light",
-    "navigationBarTitleText": "Weixin",
-    "navigationBarTextStyle": "black"
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTitleText": "旅行记录",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F8F9FA"
   },
   "style": "v2",
   "renderer": "skyline",
+  "rendererOptions": {
+  "skyline": {
+    "defaultDisplayBlock": true
+  }
+},
+
   "componentFramework": "glass-easel",
   "sitemapLocation": "sitemap.json",
   "lazyCodeLoading": "requiredComponents"

@@ -1,21 +1,63 @@
+/* 全局样式 */
+page {
+  background-color: #f8f9fa;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
 
 .scrollview {
- height: 100vh;
+  height: 100vh;
+  background-color: #f8f9fa;
+  box-sizing: border-box;
 }
 
 .container {
-  height: 100Vh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  align-items: center;
   box-sizing: border-box;
-} 
-
-.text {
-    margin-bottom: 20rpx;
+  padding-top: calc(env(safe-area-inset-top) + 10rpx);
+  padding-bottom: 20rpx;
 }
 
-.header-box {
-    width: 100vw;
-    height: 180rpx;
+/* 通用卡片样式 */
+.card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+/* 通用按钮样式 */
+.btn-primary {
+  background: linear-gradient(135deg, #06d5c0 0%, #04b8a8 100%);
+  color: #ffffff;
+  border-radius: 50rpx;
+  padding: 24rpx 48rpx;
+  font-size: 28rpx;
+  border: none;
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: #06d5c0;
+  border: 2rpx solid #06d5c0;
+  border-radius: 50rpx;
+  padding: 24rpx 48rpx;
+  font-size: 28rpx;
+}
+
+/* 通用标题样式 */
+.section-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 24rpx;
+}
+
+.section-subtitle {
+  font-size: 24rpx;
+  color: #999999;
+  margin-bottom: 32rpx;
 }

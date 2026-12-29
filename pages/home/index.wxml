@@ -1,66 +1,95 @@
-<scroll-view scroll-y="{{true}}">
-    <view class="container">
-        <!-- 顶部轮播 -->
-        <view class="swiper">
-            <swiper class="swiper" indicator-dots="{{true}}"
-                autoplay="{{true}}" interval="{{3000}}" duration="{{500}}">
-                <swiper-item wx:for="{{background}}" wx:key="*this">
-                    <view class="swiper-item {{item.text}}">
-                        <image class="img" src="{{item.imgUrl}}" mode=""/>
-                    </view>
-                </swiper-item>
-            </swiper>
+<scroll-view scroll-y="{{true}}" class="scrollview">
+  <view class="container">
+    <!-- 顶部个人信息卡片 -->
+    <view class="user-card card">
+      <!-- 未授权状态 -->
+      <view class="user-info unauthorized" wx:if="{{!userInfo.isAuthorized}}">
+        <view class="unauthorized-content">
+          <image class="default-avatar" src="https://img2.baidu.com/it/u=1530029760,1986823555&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500" mode="aspectFill"/>
+          <view class="auth-text">
+            <text class="auth-title">欢迎使用旅行记录</text>
+          </view>
+          <button class="auth-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+            <text class="auth-btn-text">登陆展示足迹</text>
+          </button>
         </view>
-        <!-- 旅游总结 -->
-        <view class="summary-title">
-            <text class="title-main">种草记录</text>
-            <text class="title-desc">每一次旅游，都是一次对生活的热爱</text>
+      </view>
+      
+      <!-- 已授权状态 -->
+      <view class="user-info" wx:else>
+        <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"/>
+        <view class="user-text">
+          <text class="user-desc">记录生活，感受世界</text>
         </view>
-        <View class="summary">
-            <View class="summary-item">
-                <image class="summary-img" src="https://img0.baidu.com/it/u=1029826822,3646606163&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=889" mode="" />
-                <view class="summary-text">城市</view>
-                <view class="summary-desc">踏入啦3个城市</view>
-            </View>
-            <View class="summary-item">
-                <image class="summary-img" src="https://img0.baidu.com/it/u=3022471857,1407304478&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=625" mode=""/>
-                <view class="summary-text">景点</view>
-                <view class="summary-desc">领略啦3个景点</view>
-            </View>
-            <View class="summary-item">
-                <image class="summary-img" src="https://img1.baidu.com/it/u=1910810728,690283789&fm=253&fmt=auto&app=138&f=JPEG?w=231&h=500" mode=""/>
-                <view class="summary-text">美食</view>
-                <view class="summary-desc">品尝啦3种美食</view>
-            </View>
-        </View>
-        <view class="summary-title">
-            <text class="title-main">未来规划</text>
-            <text class="title-desc">向着远方，去感受自然</text>
+      </view>
+      <view class="user-stats">
+        <view class="stat-item">
+          <text class="stat-num">12</text>
+          <text class="stat-label">足迹</text>
         </view>
-        <view class="future">
-            <View class="future-left">
-                <image class="future-left-image" src="https://img.pconline.com.cn/images/upload/upc/tx/photoblog/1310/10/c31/27303940_27303940_1381418583031_mthumb.jpg" mode=""/>
-                <text>厦门 ></text>
-            </View>
-            <view class="future-right">
-                <view class="future-right-item">
-                    <image class="future-right-image" src="https://www.wuhanews.cn/wp-content/uploads/2021/05/ad193496accf4f0fa76f3b0b2c43b089.jpg" mode=""/>
-                <text>神农架 ></text>
-                </view>
-                <view>
-                    <view class="future-right-item">
-                    <image class="future-right-image" src="https://pic.lvmama.com/uploads/pc/place2/2017-07-20/9f2b18af-3723-4b89-9416-711607d0c9d9.jpg" mode=""/>
-                <text>涠洲岛 ></text>
-                </view>
-                </view>
-            </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-num">5</text>
+          <text class="stat-label">规划</text>
         </view>
-        <view class="summary-title">
-            <text class="title-main">旅游tips</text>
-            <text class="title-desc">各种旅游小心得</text>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-num">28</text>
+          <text class="stat-label">照片</text>
         </view>
-        <view class="tips">
-            <image class="tips-img" src="https://img2.baidu.com/it/u=143487880,1655821014&fm=253&fmt=auto&app=138&f=JPEG?w=800&h=500" mode=""/>
-        </view>
+      </view>
     </view>
+
+    <!-- 最近的旅行 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">最近的旅行</text>
+        <text class="more-btn">查看全部 ></text>
+      </view>
+      <view class="travel-cards">
+        <view class="travel-card card" wx:for="{{recentTravels}}" wx:key="id">
+          <image class="travel-image" src="{{item.image}}" mode="aspectFill"/>
+          <view class="travel-overlay"></view>
+          <view class="travel-info">
+            <text class="travel-title">{{item.title}}</text>
+            <text class="travel-date">{{item.date}}</text>
+          </view>
+          <view class="travel-tag">{{item.status}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 未来规划 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">未来规划</text>
+        <text class="more-btn">查看全部 ></text>
+      </view>
+      <view class="plan-list">
+        <view class="plan-item card" wx:for="{{futurePlans}}" wx:key="id">
+          <image class="plan-icon" src="{{item.icon}}" mode="aspectFill"/>
+          <view class="plan-content">
+            <text class="plan-title">{{item.title}}</text>
+            <text class="plan-desc">{{item.description}}</text>
+          </view>
+          <view class="plan-arrow">›</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 旅行足迹地图 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">旅行足迹</text>
+      </view>
+      <view class="map-card card">
+        <view class="map-placeholder">
+          <image class="map-image" src="https://img0.baidu.com/it/u=3318813608,818827717&fm=253&fmt=auto&app=138&f=JPEG?w=889&h=500" mode="aspectFill"/>
+          <view class="map-overlay">
+            <text class="map-text">已走过 12 个城市</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
 </scroll-view>

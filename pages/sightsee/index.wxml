@@ -1,40 +1,127 @@
 <scroll-view class="scrollview" scroll-y>
-  <view class="container sightsee">
-    <view class="header-box"></view>
-    <view class="sightsee-search">
-        <image class="search-img" src="./../../static/images/search.png" mode=""/>
-        <input class="search-input" type="text" placeholder="搜索城市或者景点" placeholder-style="color:#aaaaaa;font-size:13px"/>
+  <view class="container">
+    <!-- 顶部装饰区域 -->
+    <view class="top-spacer"></view>
+    
+    <!-- 顶部搜索栏 -->
+    <view class="search-bar">
+      <view class="search-box">
+        <text class="search-icon">🔍</text>
+        <input class="search-input" type="text" placeholder="搜索目的地或活动" placeholder-style="color:#aaaaaa"/>
+      </view>
     </view>
-    <View class="sightsee-box">
-        <view class="sightsee-item">
-            <image class="sightsee-item-img" src="https://img3.baa.bitautotech.com/img/V2img3.baa.bitautotech.com/dzusergroupFiles/2021/08/07/8edf1519ce5c4253a2da5d9921d71644_800_0_max_jpg_92.jpg" mode=""/>
-            <view class="sightsee-item-title">贵州之旅</view>
-            <view class="sightsee-item-tag">
-                <View class="sightsee-item-tag-item">梵净山</View>
-                <View class="sightsee-item-tag-item">千户苗寨</View>
-                <view class="sightsee-item-tag-item">黄果树瀑布</view>
-            </view>
-            <view class="sightsee-item-price">¥888</view>
+
+    <!-- 快速筛选 -->
+    <view class="filter-bar">
+      <scroll-view scroll-x class="filter-scroll">
+        <view class="filter-item {{selectedFilter === 'all' ? 'active' : ''}}" bindtap="selectFilter" data-filter="all">
+          全部
         </view>
-        <view class="sightsee-item">
-            <image class="sightsee-item-img" src="https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fsafe-img.xhscdn.com%2Fbw1%2F237ee651-f096-4bde-972c-ab457bade4aa%3FimageView2%2F2%2Fw%2F1080%2Fformat%2Fjpg&refer=http%3A%2F%2Fsafe-img.xhscdn.com&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=auto?sec=1693890456&t=dcdfbc76a318234e8be242ab392ae54a" mode=""/>
-            <view class="sightsee-item-title">神农架之旅</view>
-            <view class="sightsee-item-tag">
-                <View class="sightsee-item-tag-item">神农山</View>
-                <View class="sightsee-item-tag-item">野人po</View>
-            </view>
-            <view class="sightsee-item-price">¥888</view>
+        <view class="filter-item {{selectedFilter === 'plan' ? 'active' : ''}}" bindtap="selectFilter" data-filter="plan">
+          旅行规划
         </view>
-        <view class="sightsee-item">
-            <image class="sightsee-item-img" src="https://img0.baidu.com/it/u=2630904072,765144676&fm=253&fmt=auto&app=138&f=JPEG?w=667&h=500" mode=""/>
-            <view class="sightsee-item-title">厦门之旅</view>
-            <view class="sightsee-item-tag">
-                <View class="sightsee-item-tag-item">鼓浪屿</View>
-                <View class="sightsee-item-tag-item">厦门大学</View>
-            </view>
-            <view class="sightsee-item-price">¥888</view>
+        <view class="filter-item {{selectedFilter === 'tips' ? 'active' : ''}}" bindtap="selectFilter" data-filter="tips">
+          旅行贴士
         </view>
-    </View>
+        <view class="filter-item {{selectedFilter === 'route' ? 'active' : ''}}" bindtap="selectFilter" data-filter="route">
+          推荐路线
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 推荐规划 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">我的规划</text>
+        <text class="section-count">{{plans.length}} 个</text>
+      </view>
+      
+      <view class="plan-grid">
+        <view class="plan-card card" wx:for="{{plans}}" wx:key="id" bindtap="viewPlan" data-id="{{item.id}}">
+          <image class="plan-card-image" src="{{item.image}}" mode="aspectFill"/>
+          <view class="plan-card-overlay"></view>
+          <view class="plan-card-content">
+            <text class="plan-card-title">{{item.title}}</text>
+            <view class="plan-card-meta">
+              <view class="meta-item">
+                <text class="meta-icon">📅</text>
+                <text class="meta-text">{{item.date}}</text>
+              </view>
+              <view class="meta-item">
+                <text class="meta-icon">💰</text>
+                <text class="meta-text">¥{{item.budget}}</text>
+              </view>
+            </view>
+            <view class="plan-card-tags">
+              <text class="plan-tag" wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag">{{tag}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 旅行贴士 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">旅行贴士</text>
+      </view>
+      
+      <view class="tips-list">
+        <view class="tip-card card" wx:for="{{tips}}" wx:key="id">
+          <view class="tip-icon">{{item.icon}}</view>
+          <view class="tip-content">
+            <text class="tip-title">{{item.title}}</text>
+            <text class="tip-desc">{{item.description}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 推荐路线 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">热门路线</text>
+      </view>
+      
+      <view class="route-list">
+        <view class="route-card card" wx:for="{{routes}}" wx:key="id">
+          <image class="route-image" src="{{item.image}}" mode="aspectFill"/>
+          <view class="route-content">
+            <text class="route-title">{{item.title}}</text>
+            <text class="route-desc">{{item.description}}</text>
+            <view class="route-info">
+              <view class="route-info-item">
+                <text class="info-label">天数</text>
+                <text class="info-value">{{item.days}}天</text>
+              </view>
+              <view class="route-info-item">
+                <text class="info-label">景点</text>
+                <text class="info-value">{{item.spots}}个</text>
+              </view>
+              <view class="route-info-item">
+                <text class="info-label">预算</text>
+                <text class="info-value">¥{{item.budget}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 旅行清单 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">旅行清单</text>
+      </view>
+      
+      <view class="checklist-card card">
+        <view class="checklist-item" wx:for="{{checklist}}" wx:key="id">
+          <view class="checkbox {{item.checked ? 'checked' : ''}}" bindtap="toggleCheck" data-id="{{item.id}}">
+            <text class="check-icon" wx:if="{{item.checked}}">✓</text>
+          </view>
+          <text class="checklist-text {{item.checked ? 'checked' : ''}}">{{item.text}}</text>
+        </view>
+      </view>
+    </view>
   </view>
- 
 </scroll-view>
