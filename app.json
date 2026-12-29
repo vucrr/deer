@@ -38,7 +38,8 @@
   "rendererOptions": {
   "skyline": {
     "defaultDisplayBlock": true
-  }
+  },
+  "glassEaselWebview": true
 },
 
   "componentFramework": "glass-easel",
