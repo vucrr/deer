@@ -20,11 +20,18 @@ page {
   padding-bottom: 110px;
 }
 
-// 页面底部安全区留白（tab 页用）
+// 页面底部安全区留白（tab 页用）：给自定义底部导航（约 62px）让位
 .page--tab {
-  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  // 用 padding-top 代替首个子元素 margin-top，避免外边距塌陷把背景顶出去露出白边
+  padding-top: 4px;
+  padding-bottom: calc(86px + env(safe-area-inset-bottom));
   // 顶部 aqua 渐变，和 aqua 导航栏无缝衔接，往下过渡到页面底色
   background: linear-gradient(180deg, #A6FBFB 0px, #CFFEFE 180px, @bg 340px) no-repeat;
+}
+
+// 带悬浮按钮的 tab 页再额外留出按钮高度
+.page--tab.page--with-fab {
+  padding-bottom: calc(154px + env(safe-area-inset-bottom));
 }
 
 view,

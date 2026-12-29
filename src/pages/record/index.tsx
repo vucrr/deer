@@ -26,6 +26,7 @@ export default function Record() {
   const loadTrips = () => sync(async () => setTrips(await fetchTrips()))
 
   useDidShow(() => {
+    Taro.eventCenter.trigger('tabBarSync', 'pages/record/index')
     loadTrips()
   })
 
@@ -65,7 +66,7 @@ export default function Record() {
       <View className="record__toolbar">
         <View className="record__years">
           <View className={`record__year ${year === 'all' ? 'record__year--active' : ''}`} onClick={() => setYear('all')}>
-            <Text>全部</Text>
+            <Text>全部年份</Text>
           </View>
           {years.map((y) => (
             <View
@@ -98,7 +99,7 @@ export default function Record() {
           className={`record__tag filter-chip ${tag === 'all' ? 'filter-chip--active' : ''}`}
           onClick={() => setTag('all')}
         >
-          <Text>全部</Text>
+          <Text>全部标签</Text>
         </View>
         {allTags.map((t) => (
           <View
@@ -110,7 +111,7 @@ export default function Record() {
           </View>
         ))}
         <View
-          className={`record__tag record__tag--fav ${tag === 'fav' ? 'record__tag--fav-active' : ''}`}
+          className={`record__tag record__tag--fav filter-chip ${tag === 'fav' ? 'record__tag--fav-active' : ''}`}
           onClick={() => setTag(tag === 'fav' ? 'all' : 'fav')}
         >
           <Text>♡ 收藏</Text>

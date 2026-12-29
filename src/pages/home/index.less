@@ -6,7 +6,11 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 6px 2px 4px;
+    padding: 2px 2px 4px;
+  }
+
+  &__avatar-trigger {
+    flex: none;
   }
 
   &__avatar {
@@ -638,31 +642,64 @@
     color: @sub;
   }
 
-  &__sheet-avatar-btn {
-    margin: 0 0 0 auto;
-    padding: 0;
-    height: 40px;
-    line-height: 40px;
-    background: transparent;
-    border: none;
+  &__sheet-avatar-wrap {
+    flex: 1;
     display: flex;
     align-items: center;
     justify-content: flex-end;
+    gap: 10px;
+  }
 
-    &::after {
-      border: none;
-    }
+  &__sheet-avatar-trigger {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  &__sheet-avatar-placeholder {
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 17px;
+    background: @tint;
+    display: flex;
+    align-items: center;
   }
 
   &__sheet-avatar {
     width: 40px;
     height: 40px;
     border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 6rpx 18rpx rgba(0, 190, 190, 0.24);
   }
 
   &__sheet-avatar-hint {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
+    color: @aqua-ink;
+  }
+
+  &__sheet-avatar-pick {
+    flex: none;
+    margin: 0;
+    padding: 0 10px;
+    height: 28px;
+    line-height: 28px;
+    border-radius: 14px;
+    background: @card;
+    border: 1px solid #B8F5F5;
+    display: flex;
+    align-items: center;
+
+    &::after {
+      border: none;
+    }
+  }
+
+  &__sheet-avatar-pick-text {
+    font-size: 11px;
+    font-weight: 700;
     color: @aqua-ink;
   }
 

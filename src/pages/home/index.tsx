@@ -40,6 +40,7 @@ export default function Home() {
   const loadFamily = () => sync(async () => setFamilyInfo(await fetchFamily()), { loading: false })
 
   useDidShow(() => {
+    Taro.eventCenter.trigger('tabBarSync', 'pages/home/index')
     loadTrips()
     loadProfile()
     loadFoods()
@@ -56,6 +57,8 @@ export default function Home() {
   const foodStats = getFoodStats(viewFoods)
   const memory = todayMemory(list, viewFoods)
   const display = profile || DEFAULT_PROFILE
+  const displayName = display.nickname?.trim() || DEFAULT_PROFILE.nickname
+  const displayMotto = display.motto?.trim() || DEFAULT_PROFILE.motto
 
   const plannedTrips = sortPlans(list.filter((t) => t.type === 'planned'))
   const today = todayStr()
@@ -77,6 +80,25 @@ export default function Home() {
       motto: display.motto || '',
     })
     setSheetOpen(true)
+  }
+
+  const handleWechatProfile = () => {
+    // 点击头像走微信资料授权，一次拿到昵称和头像；用户取消时保留原内容，仍可手动填写/选头像
+    Taro.getUserProfile({ desc: '用于展示你的昵称和头像' })
+      .then((res) => {
+        const info = res.userInfo || ({} as any)
+        const wxNickname = String(info.nickName || '').trim()
+        const wxAvatar = String(info.avatarUrl || '').trim()
+        setDraft((prev) => ({
+          ...prev,
+          // 新版微信可能返回默认的“微信用户”，这时不覆盖已经填写的昵称
+          nickname: wxNickname && wxNickname !== '微信用户' ? wxNickname : prev.nickname,
+          avatarUrl: wxAvatar || prev.avatarUrl,
+        }))
+      })
+      .catch(() => {
+        Taro.showToast({ title: '未获取到微信资料，可手动填写或选头像', icon: 'none' })
+      })
   }
 
   const saveProfile = async () => {
@@ -160,16 +182,18 @@ export default function Home() {
     <View className="page page--tab home">
       {/* 个人信息 */}
       <View className="home__profile">
-        {display.avatarUrl ? (
-          <Image className="home__avatar" src={display.avatarUrl} mode="aspectFill" />
-        ) : (
-          <View className="home__avatar home__avatar--fallback">
-            <Text className="home__avatar-emoji">🦌</Text>
-          </View>
-        )}
-        <View className="home__who">
-          <Text className="home__name">{display.nickname}</Text>
-          <Text className="home__motto">{display.motto}</Text>
+        <View className="home__avatar-trigger" onClick={openSheet}>
+          {display.avatarUrl ? (
+            <Image className="home__avatar" src={display.avatarUrl} mode="aspectFill" />
+          ) : (
+            <View className="home__avatar home__avatar--fallback">
+              <Text className="home__avatar-emoji">🦌</Text>
+            </View>
+          )}
+        </View>
+        <View className="home__who" onClick={openSheet}>
+          <Text className="home__name">{displayName}</Text>
+          <Text className="home__motto">{displayMotto}</Text>
         </View>
         <View className="home__setting" onClick={openSheet}>
           <Text className="home__setting-icon">⚙️</Text>
@@ -425,17 +449,24 @@ export default function Home() {
             <Text className="home__sheet-title">编辑个人信息</Text>
             <View className="home__sheet-row">
               <Text className="home__sheet-label">头像</Text>
-              <Button
-                className="home__sheet-avatar-btn"
-                openType="chooseAvatar"
-                onChooseAvatar={(e) => setDraft({ ...draft, avatarUrl: e.detail.avatarUrl })}
-              >
-                {draft.avatarUrl ? (
-                  <Image className="home__sheet-avatar" src={draft.avatarUrl} mode="aspectFill" />
-                ) : (
-                  <Text className="home__sheet-avatar-hint">选择头像</Text>
-                )}
-              </Button>
+              <View className="home__sheet-avatar-wrap">
+                <View className="home__sheet-avatar-trigger" onClick={handleWechatProfile}>
+                  {draft.avatarUrl ? (
+                    <Image className="home__sheet-avatar" src={draft.avatarUrl} mode="aspectFill" />
+                  ) : (
+                    <View className="home__sheet-avatar-placeholder">
+                      <Text className="home__sheet-avatar-hint">点击获取微信头像</Text>
+                    </View>
+                  )}
+                </View>
+                <Button
+                  className="home__sheet-avatar-pick"
+                  openType="chooseAvatar"
+                  onChooseAvatar={(e) => setDraft({ ...draft, avatarUrl: e.detail.avatarUrl })}
+                >
+                  <Text className="home__sheet-avatar-pick-text">选头像</Text>
+                </Button>
+              </View>
             </View>
             <View className="home__sheet-row">
               <Text className="home__sheet-label">昵称</Text>
@@ -444,7 +475,7 @@ export default function Home() {
                 type="nickname"
                 value={draft.nickname}
                 maxlength={12}
-                placeholder="昵称"
+                placeholder={DEFAULT_PROFILE.nickname}
                 placeholderClass="home__sheet-placeholder"
                 onInput={(e) => setDraft({ ...draft, nickname: e.detail.value })}
                 onBlur={(e) => setDraft({ ...draft, nickname: e.detail.value })}

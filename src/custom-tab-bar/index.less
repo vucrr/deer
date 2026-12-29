@@ -1,0 +1,67 @@
+@import '../styles/variables.less';
+
+.custom-tab {
+  position: fixed; /* 自定义 tabBar 固定在视口底部，脱离页面文档流 */
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  background: rgba(255, 255, 255, 0.97);
+  border-top: 1px solid @line;
+  box-shadow: 0 -8rpx 32rpx rgba(0, 180, 180, 0.08);
+  padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
+
+  &__bar {
+    display: flex;
+    align-items: center;
+  }
+
+  &__item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    padding: 2px 0;
+
+    &--active {
+      // 选中态高亮由下面的组合选择器控制
+    }
+  }
+
+  &__icon-wrap {
+    width: 38px;
+    height: 38px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__item--active &__icon-wrap {
+    background: @tint;
+  }
+
+  &__icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  &__item--active &__icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  &__text {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: @muted;
+  }
+
+  &__item--active &__text {
+    color: @aqua-ink;
+    font-weight: 800;
+  }
+}

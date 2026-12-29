@@ -6,7 +6,7 @@
   "appid": "wx9c1673b4c59cc9e8",
   "setting": {
     "urlCheck": true,
-    "es6": true,
+    "es6": false,
     "enhance": false,
     "compileHotReLoad": false,
     "postcss": false,

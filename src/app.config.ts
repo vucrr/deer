@@ -40,6 +40,7 @@ export default defineAppConfig({
   // 目前只用到地图选点；未调用 getLocation，避免多声明「位置信息」类型
   requiredPrivateInfos: ['chooseLocation'],
   tabBar: {
+    custom: true,
     color: '#93ADAD',
     selectedColor: '#007575',
     backgroundColor: '#FFFFFF',

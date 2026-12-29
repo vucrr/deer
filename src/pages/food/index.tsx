@@ -34,6 +34,7 @@ export default function Food() {
   const loadFoods = () => sync(async () => setFoods(await fetchFoods()))
 
   useDidShow(() => {
+    Taro.eventCenter.trigger('tabBarSync', 'pages/food/index')
     loadFoods()
   })
 

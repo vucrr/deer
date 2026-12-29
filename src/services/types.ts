@@ -189,7 +189,7 @@ export interface UserProfile {
 }
 
 export const DEFAULT_PROFILE: UserProfile = {
-  nickname: '小鹿',
+  nickname: '哈哈',
   avatarUrl: '',
   motto: '记录生活，感受世界',
 }

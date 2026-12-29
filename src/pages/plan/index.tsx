@@ -29,6 +29,7 @@ export default function Plan() {
   const loadTrips = () => sync(async () => setTrips(await fetchTrips()))
 
   useDidShow(() => {
+    Taro.eventCenter.trigger('tabBarSync', 'pages/plan/index')
     loadTrips()
   })
 
