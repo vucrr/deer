@@ -1,5 +1,6 @@
 {
   "miniprogramRoot": "./dist",
+  "cloudfunctionRoot": "cloudfunctions/",
   "projectname": "deer",
   "description": "记录和小鹿的游记",
   "appid": "wx9c1673b4c59cc9e8",

@@ -6,12 +6,14 @@ import './index.less'
 interface Props {
   value: string[]
   onChange: (tags: string[]) => void
+  /** 不传时用旅行标签，美食口味等场景可传入自己的预设 */
+  presets?: string[]
 }
 
 /** 标签多选：预设标签 + 自定义标签 */
-export default function TagPicker({ value, onChange }: Props) {
+export default function TagPicker({ value, onChange, presets = PRESET_TAGS }: Props) {
   const [custom, setCustom] = useState('')
-  const all = Array.from(new Set([...PRESET_TAGS, ...value]))
+  const all = Array.from(new Set([...presets, ...value]))
 
   const toggle = (tag: string) => {
     if (value.includes(tag)) {

@@ -443,6 +443,167 @@
     white-space: pre-wrap;
   }
 
+  // 详情页通用：右侧入口链接、记账/美食/打卡等附加区块
+  &__link {
+    flex: none;
+    font-size: 11px;
+    font-weight: 700;
+    color: @aqua-ink;
+  }
+
+  &__empty-tip {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    color: @muted;
+  }
+
+  &__row-card {
+    &:active {
+      opacity: 0.85;
+    }
+  }
+
+  &__food-head-actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  &__foods {
+    margin-top: 4px;
+  }
+
+  &__food {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 0;
+    border-bottom: 1px solid @line;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__food-cover {
+    width: 48px;
+    height: 48px;
+    flex: none;
+    border-radius: 10px;
+  }
+
+  &__food-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__food-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  &__food-name {
+    flex: 1;
+    min-width: 0;
+    .ellipsis();
+    font-size: 13px;
+    font-weight: 700;
+    color: @text;
+  }
+
+  &__food-rating {
+    flex: none;
+    font-size: 11px;
+    font-weight: 700;
+    color: @warn;
+  }
+
+  &__food-meta {
+    display: block;
+    margin-top: 2px;
+    .ellipsis();
+    font-size: 11px;
+    color: @sub;
+  }
+
+  &__food-dish {
+    display: block;
+    margin-top: 2px;
+    .ellipsis();
+    font-size: 11px;
+    font-weight: 600;
+    color: @aqua-ink;
+  }
+
+  &__checkins {
+    margin-top: 4px;
+  }
+
+  &__checkin {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 0;
+    border-bottom: 1px solid @line;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__checkin-photo {
+    width: 42px;
+    height: 42px;
+    flex: none;
+    border-radius: 10px;
+  }
+
+  &__checkin-icon {
+    width: 42px;
+    height: 42px;
+    flex: none;
+    border-radius: 10px;
+    background: @bg;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__checkin-emoji {
+    font-size: 18px;
+  }
+
+  &__checkin-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__checkin-name {
+    display: block;
+    .ellipsis();
+    font-size: 13px;
+    font-weight: 700;
+    color: @text;
+  }
+
+  &__checkin-address {
+    display: block;
+    margin-top: 2px;
+    .ellipsis();
+    font-size: 11px;
+    color: @sub;
+  }
+
+  &__checkin-note {
+    display: block;
+    margin-top: 2px;
+    .ellipsis();
+    font-size: 11px;
+    color: @aqua-ink;
+  }
+
   &__media-grid {
     display: flex;
     flex-wrap: wrap;

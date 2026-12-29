@@ -153,6 +153,17 @@ export default function PlanEdit() {
 
   const today = todayStr()
 
+  const goDestinationGuide = () => {
+    const query = [
+      `province=${encodeURIComponent(form.province)}`,
+      `city=${encodeURIComponent(form.city)}`,
+      editingId ? `tripId=${editingId}` : '',
+    ]
+      .filter(Boolean)
+      .join('&')
+    Taro.navigateTo({ url: `/pages/destination/index?${query}` })
+  }
+
   return (
     <View className="page plan-edit">
       {/* 基本信息 */}
@@ -173,6 +184,14 @@ export default function PlanEdit() {
           city={form.city}
           onChange={(province, city) => patch({ province, city })}
         />
+        {(form.province || form.city) && (
+          <View className="plan-edit__guide" onClick={goDestinationGuide}>
+            <Text className="plan-edit__guide-text">
+              🗺 查看{form.city || form.province}目的地攻略与精选 POI
+            </Text>
+            <Text className="plan-edit__guide-arrow">›</Text>
+          </View>
+        )}
         <View className="plan-edit__seg-wrap">
           <Text className="plan-edit__seg-label">类型</Text>
           <View className="seg">

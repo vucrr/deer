@@ -1,0 +1,276 @@
+@import '../../styles/variables.less';
+@import '../../styles/mixins.less';
+
+.destination {
+  padding-top: 8px;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+
+  &__hero {
+    padding: 14px;
+    background: linear-gradient(150deg, #FFFFFF 0%, #EEFFFF 100%);
+  }
+
+  &__city {
+    display: block;
+    font-size: 20px;
+    font-weight: 800;
+    color: @text;
+  }
+
+  &__intro {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.65;
+    color: @sub;
+  }
+
+  &__season {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 9px 10px;
+    border-radius: 12px;
+    background: @bg;
+  }
+
+  &__season-label {
+    flex: none;
+    font-size: 11px;
+    font-weight: 700;
+    color: @aqua-ink;
+  }
+
+  &__season-text {
+    flex: 1;
+    font-size: 11px;
+    line-height: 1.55;
+    color: @text;
+  }
+
+  &__tips {
+    margin-top: 10px;
+  }
+
+  &__tip {
+    display: flex;
+    gap: 5px;
+    margin-top: 4px;
+  }
+
+  &__tip-dot {
+    flex: none;
+    color: @aqua-deep;
+    font-weight: 800;
+  }
+
+  &__tip-text {
+    flex: 1;
+    font-size: 11px;
+    line-height: 1.55;
+    color: @sub;
+  }
+
+  &__day-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 0 4px;
+  }
+
+  &__day-label {
+    flex: none;
+    font-size: 11px;
+    color: @sub;
+  }
+
+  &__days {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  &__day {
+    flex: none;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: @card;
+    border: 1px solid @line;
+    color: @sub;
+
+    &--on {
+      background: @grad-aqua;
+      border-color: transparent;
+      color: @aqua-btn-text;
+    }
+  }
+
+  &__section {
+    margin-top: 10px;
+    padding: 12px 14px 14px;
+  }
+
+  &__section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &__section-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: @text;
+  }
+
+  &__section-sub {
+    font-size: 11px;
+    color: @muted;
+  }
+
+  &__section-more {
+    font-size: 11px;
+    font-weight: 700;
+    color: @aqua-ink;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: @tint;
+  }
+
+  &__section-tip {
+    display: block;
+    margin-top: 7px;
+    font-size: 11px;
+    color: @sub;
+  }
+
+  &__pois {
+    margin-top: 6px;
+  }
+
+  &__poi {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 10px 0;
+    border-bottom: 1px solid @line;
+
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+  }
+
+  &__poi-icon {
+    width: 32px;
+    height: 32px;
+    flex: none;
+    border-radius: 10px;
+    background: @bg;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__poi-emoji {
+    font-size: 16px;
+  }
+
+  &__poi-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__poi-top {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  &__poi-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: @text;
+  }
+
+  &__poi-cat {
+    font-size: 10px;
+    color: @muted;
+  }
+
+  &__poi-desc {
+    display: block;
+    margin-top: 3px;
+    font-size: 11px;
+    line-height: 1.55;
+    color: @sub;
+  }
+
+  &__poi-add {
+    flex: none;
+    margin-top: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: @grad-aqua;
+    color: @aqua-btn-text;
+
+    &--done {
+      background: @bg;
+      color: @muted;
+    }
+  }
+
+  &__foods {
+    margin-top: 4px;
+  }
+
+  &__food {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid @line;
+
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+  }
+
+  &__food-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__food-name {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: @text;
+  }
+
+  &__food-desc {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: @sub;
+  }
+
+  &__food-add {
+    flex: none;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: #FFF3D6;
+    color: #9A6B13;
+  }
+}

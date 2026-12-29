@@ -1,0 +1,81 @@
+@import '../../styles/variables.less';
+@import '../../styles/mixins.less';
+
+.poster {
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  &__canvas-wrap {
+    width: 335px;
+    height: 540px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: @shadow;
+    background: @card;
+  }
+
+  &__canvas {
+    width: 335px;
+    height: 540px;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    margin-top: 18px;
+  }
+
+  &__btn {
+    flex: 1;
+    height: 44px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &--primary {
+      .primary-btn(44px, 14px);
+      border-radius: 22px;
+    }
+
+    &--ghost {
+      background: @card;
+      border: 1.5px solid #B8F5F5;
+    }
+  }
+
+  &__btn-text {
+    font-size: 14px;
+    font-weight: 700;
+    color: @aqua-btn-text;
+
+    &--ghost {
+      font-size: 13px;
+      color: @aqua-ink;
+    }
+  }
+
+  &__shar-btn {
+    line-height: 1;
+  }
+
+  &__tip {
+    margin-top: 10px;
+    font-size: 11px;
+    color: @muted;
+    text-align: center;
+  }
+}
+
+.poster__share-btn {
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+
+  &::after {
+    border: none;
+  }
+}

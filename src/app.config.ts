@@ -3,10 +3,19 @@ export default defineAppConfig({
     'pages/home/index',
     'pages/plan/index',
     'pages/record/index',
+    'pages/food/index',
     'pages/plan/edit',
     'pages/plan/detail',
     'pages/record/edit',
     'pages/record/detail',
+    'pages/food/edit',
+    'pages/food/detail',
+    'pages/poster/index',
+    'pages/footprint/index',
+    'pages/destination/index',
+    'pages/ledger/index',
+    'pages/ledger/edit',
+    'pages/checkin/index',
   ],
   window: {
     backgroundTextStyle: 'light',
@@ -15,6 +24,13 @@ export default defineAppConfig({
     navigationBarTextStyle: 'black',
     backgroundColor: '#F2FDFD',
   },
+  permission: {
+    'scope.userLocation': {
+      desc: '用于地图选点、目的地打卡和行程地点展示',
+    },
+  },
+  // 目前只用到地图选点；未调用 getLocation，避免多声明「位置信息」类型
+  requiredPrivateInfos: ['chooseLocation'],
   tabBar: {
     color: '#93ADAD',
     selectedColor: '#007575',
@@ -38,6 +54,12 @@ export default defineAppConfig({
         text: '记录',
         iconPath: 'assets/tabbar/record.png',
         selectedIconPath: 'assets/tabbar/record-select.png',
+      },
+      {
+        pagePath: 'pages/food/index',
+        text: '美食',
+        iconPath: 'assets/tabbar/food.png',
+        selectedIconPath: 'assets/tabbar/food-select.png',
       },
     ],
   },

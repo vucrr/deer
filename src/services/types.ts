@@ -28,6 +28,10 @@ export interface ChecklistItem {
 export interface ItineraryItem {
   id: string
   text: string
+  /** 通过地图选点添加的 POI 信息，手动添加的纯文本条目没有 */
+  address?: string
+  latitude?: number
+  longitude?: number
 }
 
 export interface ItineraryDay {
@@ -35,6 +39,75 @@ export interface ItineraryDay {
   date?: string
   items: ItineraryItem[]
 }
+
+export interface ExpenseItem {
+  id: string
+  category: string
+  amount: number
+  note?: string
+  /** YYYY-MM-DD */
+  date: string
+  createdAt: number
+}
+
+export interface CheckinItem {
+  id: string
+  name: string
+  address?: string
+  latitude: number
+  longitude: number
+  note?: string
+  photo?: string
+  createdAt: number
+}
+
+export type FoodStatus = 'wish' | 'eaten'
+export type FoodDishVerdict = 'must' | 'avoid' | 'normal'
+export type FoodAgain = 'yes' | 'maybe' | 'no'
+
+export interface FoodDish {
+  id: string
+  name: string
+  verdict: FoodDishVerdict
+  note?: string
+}
+
+/** 我的美食日记：独立集合 foods，可按 tripId 关联到某趟规划或记录 */
+export interface FoodEntry {
+  _id: string
+  _openid?: string
+  name: string
+  province?: string
+  city?: string
+  /** wish：种草的想吃清单；eaten：已吃打卡 */
+  status: FoodStatus
+  kind?: string
+  cover?: string
+  rating?: number
+  /** 复购意愿：红黑榜依赖这个字段 */
+  wantAgain?: FoodAgain
+  /** 人均 */
+  avgPrice?: number
+  /** 这顿实付，用于关联记录时汇总进餐饮花费 */
+  cost?: number
+  dishes?: FoodDish[]
+  flavors?: string[]
+  address?: string
+  latitude?: number
+  longitude?: number
+  openHours?: string
+  queueMinutes?: number
+  needReserve?: boolean
+  sourceUrl?: string
+  note?: string
+  /** YYYY-MM-DD */
+  eatenDate?: string
+  tripId?: string
+  createdAt?: number
+  updatedAt?: number
+}
+
+export type FoodDraft = Omit<FoodEntry, '_id' | '_openid'>
 
 export interface Trip {
   _id: string
@@ -58,6 +131,8 @@ export interface Trip {
   companions?: string[]
   checklist?: ChecklistItem[]
   itinerary?: ItineraryDay[]
+  expenses?: ExpenseItem[]
+  checkins?: CheckinItem[]
   note?: string
   /** 由规划转成记录时的原规划 id */
   sourcePlanId?: string

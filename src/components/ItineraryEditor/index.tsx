@@ -1,8 +1,9 @@
 import { useState } from 'react'
+import Taro from '@tarojs/taro'
 import { View, Text, Input } from '@tarojs/components'
 import { addDays, formatDot } from '@/utils/date'
 import { uid } from '@/utils/format'
-import type { ItineraryDay } from '@/services/types'
+import type { ItineraryDay, ItineraryItem } from '@/services/types'
 import './index.less'
 
 interface Props {
@@ -11,11 +12,13 @@ interface Props {
   startDate?: string
 }
 
+type NewItem = Pick<ItineraryItem, 'text' | 'address' | 'latitude' | 'longitude'>
+
 interface DayProps {
   day: ItineraryDay
   index: number
   date?: string
-  onAddItem: (text: string) => void
+  onAddItem: (item: NewItem) => void
   onRemoveItem: (itemId: string) => void
   onRemoveDay: () => void
   canRemove: boolean
@@ -27,8 +30,27 @@ function DayCard({ day, index, date, onAddItem, onRemoveItem, onRemoveDay, canRe
   const submit = () => {
     const text = draft.trim()
     if (!text) return
-    onAddItem(text)
+    onAddItem({ text })
     setDraft('')
+  }
+
+  const pickFromMap = async () => {
+    try {
+      const res = await Taro.chooseLocation({})
+      const name = res.name || '自定义地点'
+      if (!name) return
+      onAddItem({
+        text: name,
+        address: res.address || `${name}`,
+        latitude: res.latitude,
+        longitude: res.longitude,
+      })
+    } catch (e) {
+      const msg = String((e as any)?.errMsg || '')
+      if (!/cancel/i.test(msg)) {
+        Taro.showToast({ title: '无法打开地图，请检查定位权限', icon: 'none' })
+      }
+    }
   }
 
   return (
@@ -46,7 +68,13 @@ function DayCard({ day, index, date, onAddItem, onRemoveItem, onRemoveDay, canRe
       {day.items.map((item) => (
         <View className="itinerary-editor__item" key={item.id}>
           <Text className="itinerary-editor__dot">·</Text>
-          <Text className="itinerary-editor__item-text">{item.text}</Text>
+          <View className="itinerary-editor__item-main">
+            <Text className="itinerary-editor__item-text">
+              {item.latitude && item.longitude ? '📍 ' : ''}
+              {item.text}
+            </Text>
+            {!!item.address && <Text className="itinerary-editor__item-address">{item.address}</Text>}
+          </View>
           <Text className="itinerary-editor__item-remove" onClick={() => onRemoveItem(item.id)}>
             ×
           </Text>
@@ -66,11 +94,14 @@ function DayCard({ day, index, date, onAddItem, onRemoveItem, onRemoveDay, canRe
           <Text className="itinerary-editor__add-text">添加</Text>
         </View>
       </View>
+      <View className="itinerary-editor__map-pick" onClick={pickFromMap}>
+        <Text className="itinerary-editor__map-pick-text">📍 从地图选点添加地点</Text>
+      </View>
     </View>
   )
 }
 
-/** 每日行程编辑：按天添加景点/安排 */
+/** 每日行程编辑：按天添加景点/安排，支持地图选点带坐标的 POI */
 export default function ItineraryEditor({ value, onChange, startDate }: Props) {
   const addDay = () => {
     onChange([...value, { day: value.length + 1, items: [] }])
@@ -82,9 +113,11 @@ export default function ItineraryEditor({ value, onChange, startDate }: Props) {
     )
   }
 
-  const addItem = (dayIndex: number, text: string) => {
+  const addItem = (dayIndex: number, item: NewItem) => {
     onChange(
-      value.map((d, i) => (i === dayIndex ? { ...d, items: [...d.items, { id: uid(), text }] } : d)),
+      value.map((d, i) =>
+        i === dayIndex ? { ...d, items: [...d.items, { id: uid(), ...item }] } : d,
+      ),
     )
   }
 
@@ -102,7 +135,7 @@ export default function ItineraryEditor({ value, onChange, startDate }: Props) {
           day={day}
           index={index}
           date={startDate ? addDays(startDate, index) : undefined}
-          onAddItem={(text) => addItem(index, text)}
+          onAddItem={(item) => addItem(index, item)}
           onRemoveItem={(itemId) => removeItem(index, itemId)}
           onRemoveDay={() => removeDay(index)}
           canRemove={value.length > 1}

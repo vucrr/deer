@@ -1,0 +1,197 @@
+@import '../../styles/variables.less';
+@import '../../styles/mixins.less';
+
+.checkin {
+  padding-top: 8px;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+
+  &__map-card {
+    padding: 10px;
+  }
+
+  &__map {
+    width: 100%;
+    height: 200px;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  &__map-tip {
+    display: block;
+    margin-top: 8px;
+    font-size: 11px;
+    color: @sub;
+    text-align: center;
+  }
+
+  &__add-card {
+    margin-top: 10px;
+    padding: 12px 14px;
+  }
+
+  &__add-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__add-trigger-text {
+    font-size: 13px;
+    font-weight: 700;
+    color: @aqua-ink;
+  }
+
+  &__add-trigger-arrow {
+    font-size: 18px;
+    font-weight: 700;
+    color: @aqua-ink;
+    line-height: 1;
+  }
+
+  &__form-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__form-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: @text;
+  }
+
+  &__form-cancel {
+    font-size: 11px;
+    color: @sub;
+  }
+
+  &__place {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: @bg;
+  }
+
+  &__place-text {
+    flex: 1;
+    font-size: 12px;
+    font-weight: 600;
+    color: @text;
+
+    &--placeholder {
+      font-weight: 400;
+      color: @muted;
+    }
+  }
+
+  &__place-arrow {
+    flex: none;
+    font-size: 16px;
+    color: @muted;
+  }
+
+  &__note-input {
+    margin-top: 8px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 12px;
+    background: @bg;
+    font-size: 12px;
+    color: @text;
+  }
+
+  &__placeholder {
+    color: @muted;
+  }
+
+  &__photo {
+    margin-top: 10px;
+  }
+
+  &__submit {
+    .primary-btn(40px, 13px);
+    margin-top: 12px;
+  }
+
+  &__submit-text {
+    font-size: 13px;
+    font-weight: 700;
+    color: @aqua-btn-text;
+  }
+
+  &__list {
+    margin-top: 4px;
+  }
+
+  &__item {
+    margin-top: 10px;
+    overflow: hidden;
+  }
+
+  &__photo-img {
+    display: block;
+    width: 100%;
+    height: 150px;
+  }
+
+  &__item-body {
+    padding: 10px 14px 12px;
+  }
+
+  &__item-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &__item-name {
+    flex: 1;
+    min-width: 0;
+    .ellipsis();
+    font-size: 14px;
+    font-weight: 800;
+    color: @text;
+  }
+
+  &__item-time {
+    flex: none;
+    font-size: 10px;
+    color: @muted;
+  }
+
+  &__item-address {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    color: @sub;
+  }
+
+  &__item-note {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: @text;
+  }
+
+  &__item-actions {
+    display: flex;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  &__item-action {
+    font-size: 11px;
+    font-weight: 700;
+    color: @aqua-ink;
+
+    &--danger {
+      color: #C8554B;
+    }
+  }
+}

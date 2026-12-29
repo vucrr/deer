@@ -1,14 +1,20 @@
 import { useState } from 'react'
 import Taro, { useDidShow, useRouter, useShareAppMessage } from '@tarojs/taro'
-import { View, Text } from '@tarojs/components'
+import { View, Text, Image } from '@tarojs/components'
 import { fetchTrip, removeTrip, updateTrip } from '@/services/trip'
+import { fetchFoods, syncTripFoodBudget, updateFood } from '@/services/food'
 import { deleteFiles } from '@/services/media'
-import type { Trip } from '@/services/types'
+import { fetchTripWeather, type WeatherInfo } from '@/services/weather'
+import type { FoodEntry, ItineraryItem, Trip } from '@/services/types'
 import { sync } from '@/utils/sync'
+import { MEMORY_MESSAGE_TEMPLATE_ID } from '@/config'
 import { budgetTotals } from '@/utils/stats'
-import { addDays, formatDot, formatMonth, isOngoingTrip } from '@/utils/date'
+import { addDays, formatDot, formatMonth, isOngoingTrip, todayStr } from '@/utils/date'
 import { moneyText } from '@/utils/format'
 import { planCountdown, planDateText, planStatusText } from '@/utils/trip-view'
+import { againLabel, foodPlaceText, isEaten, recommendForTrip } from '@/utils/food'
+import { seasonalTip } from '@/utils/destinations'
+import { ledgerTotal } from '@/utils/ledger'
 import Cover from '@/components/Cover'
 import Empty from '@/components/Empty'
 import './detail.less'
@@ -18,6 +24,18 @@ export default function PlanDetail() {
   const tripId = router.params.id || ''
   const [trip, setTrip] = useState<Trip | null>(null)
   const [loaded, setLoaded] = useState(false)
+  const [foods, setFoods] = useState<FoodEntry[]>([])
+  const [weather, setWeather] = useState<WeatherInfo | null>(null)
+
+  const loadFoods = () => {
+    sync(async () => setFoods(await fetchFoods()), { loading: false })
+  }
+
+  const loadWeather = (data: Trip) => {
+    const place = data.city || data.province
+    if (!place && !data.startDate) return
+    sync(async () => setWeather(await fetchTripWeather(place, data.startDate, data.endDate)), { loading: false })
+  }
 
   const loadTrip = (id: string) => {
     sync(async () => {
@@ -25,10 +43,15 @@ export default function PlanDetail() {
       if (data && data.type === 'visited') {
         // 已归档成记录的规划，直接看记录详情
         Taro.redirectTo({ url: `/pages/record/detail?id=${id}` })
-        return
+        return null
       }
       setTrip(data)
       setLoaded(true)
+      return data
+    }).then((data) => {
+      if (!data) return
+      loadFoods()
+      loadWeather(data)
     })
   }
 
@@ -61,6 +84,15 @@ export default function PlanDetail() {
   const checklistPct = checklist.length ? Math.round((done / checklist.length) * 100) : 0
   const itinerary = trip.itinerary || []
   const isIdea = trip.type === 'idea'
+  const placeName = trip.city || trip.province || ''
+
+  // 美食相关：挂在这趟规划下的想吃清单 + 同城顺路推荐
+  const linkedFoods = foods.filter((f) => f.tripId === trip._id)
+  const wishFoods = linkedFoods.filter((f) => !isEaten(f))
+  const recommendations = recommendForTrip(foods, trip)
+
+  const expenses = trip.expenses || []
+  const checkins = [...(trip.checkins || [])].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
 
   const toggleCheck = (itemId: string) => {
     const next = checklist.map((it) => (it.id === itemId ? { ...it, done: !it.done } : it))
@@ -68,7 +100,117 @@ export default function PlanDetail() {
     sync(() => updateTrip(trip._id, { checklist: next, updatedAt: Date.now() }), { loading: false })
   }
 
+  const markWishEaten = (food: FoodEntry) => {
+    const eatenDate = todayStr()
+    setFoods((prev) =>
+      prev.map((f) => (f._id === food._id ? { ...f, status: 'eaten', eatenDate } : f)),
+    )
+    sync(
+      async () => {
+        await updateFood(food._id, { status: 'eaten', eatenDate, updatedAt: Date.now() })
+        await syncTripFoodBudget(trip._id)
+        const updated = await fetchTrip(trip._id)
+        if (updated) setTrip(updated)
+        return true
+      },
+      { loading: false, successText: '已标记吃过' },
+    )
+  }
+
+  const addRecommendation = (food: FoodEntry) => {
+    setFoods((prev) => prev.map((f) => (f._id === food._id ? { ...f, tripId: trip._id } : f)))
+    sync(
+      async () => {
+        await updateFood(food._id, { tripId: trip._id, updatedAt: Date.now() })
+        return true
+      },
+      { loading: false, successText: '已加入想吃清单' },
+    )
+  }
+
+  const openItineraryLocation = (item: ItineraryItem) => {
+    if (!item.latitude || !item.longitude) return
+    Taro.openLocation({
+      latitude: item.latitude,
+      longitude: item.longitude,
+      name: item.text,
+      address: item.address || '',
+      scale: 16,
+    })
+  }
+
   const goEdit = () => Taro.navigateTo({ url: `/pages/plan/edit?id=${trip._id}` })
+
+  const goDestinationGuide = () => {
+    const query = [
+      `province=${encodeURIComponent(trip.province || '')}`,
+      `city=${encodeURIComponent(trip.city || '')}`,
+      `tripId=${trip._id}`,
+    ].join('&')
+    Taro.navigateTo({ url: `/pages/destination/index?${query}` })
+  }
+
+  const goAddWish = () => {
+    const query = [
+      'status=wish',
+      `tripId=${trip._id}`,
+      `province=${encodeURIComponent(trip.province || '')}`,
+      `city=${encodeURIComponent(trip.city || '')}`,
+    ].join('&')
+    Taro.navigateTo({ url: `/pages/food/edit?${query}` })
+  }
+
+  const goFoodDetail = (id: string) => Taro.navigateTo({ url: `/pages/food/detail?id=${id}` })
+
+  const goLedger = () => Taro.navigateTo({ url: `/pages/ledger/index?tripId=${trip._id}` })
+  const goCheckin = () => Taro.navigateTo({ url: `/pages/checkin/index?tripId=${trip._id}` })
+
+  const subscribeDeparture = () => {
+    if (!trip.startDate) {
+      Taro.showToast({ title: '先填写出发日期', icon: 'none' })
+      return
+    }
+    const today = todayStr()
+    if (trip.startDate <= today) {
+      Taro.showToast({ title: '出发日期已到，不用再设提醒啦', icon: 'none' })
+      return
+    }
+    if (!MEMORY_MESSAGE_TEMPLATE_ID) {
+      Taro.showToast({ title: '订阅消息模板待配置', icon: 'none' })
+      return
+    }
+    const sendDate = addDays(trip.startDate, -1)
+    const title = `出发提醒 · ${trip.title}`
+    const content = checklist.length
+      ? `行前清单 ${done}/${checklist.length} 已准备`
+      : '明天出发，行前准备做好了吗'
+    sync(
+      async () => {
+        const res = await Taro.requestSubscribeMessage({
+          tmplIds: [MEMORY_MESSAGE_TEMPLATE_ID],
+        } as unknown as Parameters<typeof Taro.requestSubscribeMessage>[0])
+        if (res[MEMORY_MESSAGE_TEMPLATE_ID] !== 'accept') return false
+        const result = await Taro.cloud.callFunction({
+          name: 'memoryPush',
+          data: {
+            action: 'subscribe',
+            type: 'departure',
+            sendDate,
+            title,
+            startDate: trip.startDate,
+            destination: placeName || '目的地',
+            content,
+            page: `/pages/plan/detail?id=${trip._id}`,
+          },
+        })
+        if (!(result.result as any)?.ok) throw new Error('subscribe task failed')
+        return true
+      },
+      { loading: '保存提醒中' },
+    ).then((accepted) => {
+      if (accepted) Taro.showToast({ title: '已开启，出发前一天提醒你', icon: 'none' })
+    })
+  }
 
   const handleDelete = async () => {
     const res = await Taro.showModal({
@@ -92,6 +234,8 @@ export default function PlanDetail() {
   }
 
   const goFinish = () => Taro.navigateTo({ url: `/pages/record/edit?fromPlan=${trip._id}` })
+
+  const weatherTips = weather?.source === 'forecast' ? weather.tips : []
 
   return (
     <View className="page detail">
@@ -136,8 +280,65 @@ export default function PlanDetail() {
             <Text className="detail__countdown-num">
               {ongoing ? '玩得开心' : countdown.replace('还有 ', '').replace(' 天', ' 天')}
             </Text>
+            {!ongoing && !!trip.startDate && (
+              <Text className="plan-detail__remind" onClick={subscribeDeparture}>
+                🔔 开启出发前一天提醒
+              </Text>
+            )}
           </View>
           <Text className="detail__countdown-emoji">{ongoing ? '🎒' : '⏳'}</Text>
+        </View>
+      )}
+
+      {/* 天气与季节提醒 */}
+      {(placeName || trip.startDate) && (
+        <View className="card detail__section plan-detail__weather">
+          <View className="detail__section-head">
+            <Text className="detail__section-title">天气与提醒</Text>
+            <Text className="detail__section-extra">{placeName || '目的地'}</Text>
+          </View>
+          {weather?.source === 'forecast' && weather.days.length > 0 ? (
+            <View className="plan-detail__weather-days">
+              {weather.days.slice(0, 7).map((d) => (
+                <View className="plan-detail__weather-day" key={d.date}>
+                  <Text className="plan-detail__weather-date">{d.date.slice(5)}</Text>
+                  <Text className="plan-detail__weather-emoji">{d.emoji}</Text>
+                  <Text className="plan-detail__weather-text">{d.text}</Text>
+                  <Text className="plan-detail__weather-temp">
+                    {d.tempMin}~{d.tempMax}°
+                  </Text>
+                  {d.rainProb > 0 && <Text className="plan-detail__weather-rain">💧{d.rainProb}%</Text>}
+                </View>
+              ))}
+            </View>
+          ) : (
+            <Text className="plan-detail__seasonal">
+              {weather?.seasonal || seasonalTip(trip.city || trip.province, trip.startDate || trip.planMonth)}
+            </Text>
+          )}
+          {weatherTips.length > 0 && (
+            <View className="plan-detail__weather-tips">
+              {weatherTips.map((tip) => (
+                <Text className="plan-detail__weather-tip" key={tip}>
+                  · {tip}
+                </Text>
+              ))}
+            </View>
+          )}
+          {weather?.source === 'forecast' && (
+            <Text className="plan-detail__weather-source">天气数据来自 Open-Meteo，出发前请再确认</Text>
+          )}
+        </View>
+      )}
+
+      {/* 目的地攻略入口 */}
+      {!!placeName && (
+        <View className="card detail__section plan-detail__guide" onClick={goDestinationGuide}>
+          <View className="plan-detail__guide-main">
+            <Text className="plan-detail__guide-title">🗺 {placeName} 目的地攻略</Text>
+            <Text className="plan-detail__guide-sub">精选 POI、当季提示和本地美食，可一键加入行程</Text>
+          </View>
+          <Text className="plan-detail__link">查看 ›</Text>
         </View>
       )}
 
@@ -170,6 +371,87 @@ export default function PlanDetail() {
         </View>
       )}
 
+      {/* 旅行记账入口 */}
+      <View className="card detail__section plan-detail__row-card" onClick={goLedger}>
+        <View className="detail__line">
+          <Text className="detail__line-label">旅行记账</Text>
+          <Text className="detail__line-value">
+            {expenses.length > 0
+              ? `已记 ${expenses.length} 笔 · ${moneyText(ledgerTotal(expenses))}`
+              : '还没有记账，记一笔流水'}
+          </Text>
+          <Text className="plan-detail__link">明细 ›</Text>
+        </View>
+      </View>
+
+      {/* 想吃清单 */}
+      <View className="card detail__section">
+        <View className="detail__section-head">
+          <Text className="detail__section-title">想吃清单{wishFoods.length > 0 ? ` · ${wishFoods.length}` : ''}</Text>
+          <Text className="plan-detail__link" onClick={goAddWish}>
+            ＋ 添加想吃
+          </Text>
+        </View>
+        {wishFoods.length === 0 ? (
+          <Text className="plan-detail__empty-tip">
+            {placeName ? `把${placeName}想吃的店先记下来，到了当地不纠结` : '把想吃的店先记下来，到了当地不纠结'}
+          </Text>
+        ) : (
+          <View className="plan-detail__foods">
+            {wishFoods.map((food) => (
+              <View className="plan-detail__food" key={food._id}>
+                <View
+                  className="detail__check-box"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    markWishEaten(food)
+                  }}
+                />
+                <View className="plan-detail__food-main" onClick={() => goFoodDetail(food._id)}>
+                  <Text className="plan-detail__food-name">{food.name}</Text>
+                  <Text className="plan-detail__food-meta">
+                    {foodPlaceText(food)}
+                    {food.kind ? ` · ${food.kind}` : ''}
+                    {food.avgPrice ? ` · 人均 ${moneyText(food.avgPrice)}` : ''}
+                  </Text>
+                </View>
+                <Text className="plan-detail__food-action" onClick={() => goFoodDetail(food._id)}>
+                  详情 ›
+                </Text>
+              </View>
+            ))}
+            <Text className="plan-detail__food-tip">点左侧圆圈可标记「已吃」，会同步进美食日记</Text>
+          </View>
+        )}
+
+        {recommendations.length > 0 && (
+          <View className="plan-detail__recommend">
+            <Text className="plan-detail__recommend-title">顺路推荐 · {placeName}同城</Text>
+            {recommendations.map((food) => (
+              <View className="plan-detail__food" key={food._id}>
+                <View className="plan-detail__food-main" onClick={() => goFoodDetail(food._id)}>
+                  <Text className="plan-detail__food-name">{food.name}</Text>
+                  <Text className="plan-detail__food-meta">
+                    {isEaten(food)
+                      ? `吃过 · ★ ${food.rating || '-'}${againLabel(food.wantAgain) ? ` · ${againLabel(food.wantAgain)}` : ''}`
+                      : `想去 · ${food.kind || '美食'}${food.avgPrice ? ` · 人均 ${moneyText(food.avgPrice)}` : ''}`}
+                  </Text>
+                </View>
+                <Text
+                  className="plan-detail__food-add"
+                  onClick={() => {
+                    if (food.tripId) goFoodDetail(food._id)
+                    else addRecommendation(food)
+                  }}
+                >
+                  {food.tripId ? '查看' : '＋ 加入'}
+                </Text>
+              </View>
+            ))}
+          </View>
+        )}
+      </View>
+
       {/* 行前清单 */}
       {checklist.length > 0 && (
         <View className="card detail__section">
@@ -198,7 +480,12 @@ export default function PlanDetail() {
       {/* 每日行程 */}
       {itinerary.length > 0 && (
         <View className="card detail__section">
-          <Text className="detail__section-title">每日行程</Text>
+          <View className="detail__section-head">
+            <Text className="detail__section-title">每日行程</Text>
+            <Text className="plan-detail__link" onClick={goDestinationGuide}>
+              找地点 ›
+            </Text>
+          </View>
           <View className="detail__itinerary">
             {itinerary.map((day, index) => {
               const date = trip.startDate ? addDays(trip.startDate, index) : undefined
@@ -212,9 +499,20 @@ export default function PlanDetail() {
                     <Text className="detail__day-empty">暂无安排</Text>
                   ) : (
                     day.items.map((item) => (
-                      <View className="detail__day-item" key={item.id}>
+                      <View
+                        className={`detail__day-item ${item.latitude ? 'plan-detail__day-item--link' : ''}`}
+                        key={item.id}
+                        onClick={() => openItineraryLocation(item)}
+                      >
                         <View className="detail__day-dot" />
-                        <Text className="detail__day-text">{item.text}</Text>
+                        <View className="plan-detail__day-main">
+                          <Text className="detail__day-text">
+                            {item.latitude ? '📍 ' : ''}
+                            {item.text}
+                          </Text>
+                          {!!item.address && <Text className="plan-detail__day-address">{item.address}</Text>}
+                        </View>
+                        {!!item.latitude && <Text className="plan-detail__link">地图 ›</Text>}
                       </View>
                     ))
                   )}
@@ -224,6 +522,38 @@ export default function PlanDetail() {
           </View>
         </View>
       )}
+
+      {/* 位置打卡 */}
+      <View className="card detail__section">
+        <View className="detail__section-head">
+          <Text className="detail__section-title">位置打卡{checkins.length > 0 ? ` · ${checkins.length}` : ''}</Text>
+          <Text className="plan-detail__link" onClick={goCheckin}>
+            {checkins.length > 0 ? '全部打卡 ›' : '＋ 去打卡'}
+          </Text>
+        </View>
+        {checkins.length === 0 ? (
+          <Text className="plan-detail__empty-tip">到了地方打个卡，地图上会留下足迹</Text>
+        ) : (
+          <View className="plan-detail__checkins">
+            {checkins.slice(0, 3).map((c) => (
+              <View className="plan-detail__checkin" key={c.id} onClick={goCheckin}>
+                {c.photo ? (
+                  <Image className="plan-detail__checkin-photo" src={c.photo} mode="aspectFill" />
+                ) : (
+                  <View className="plan-detail__checkin-icon">
+                    <Text className="plan-detail__checkin-emoji">📍</Text>
+                  </View>
+                )}
+                <View className="plan-detail__checkin-main">
+                  <Text className="plan-detail__checkin-name">{c.name}</Text>
+                  {!!c.address && <Text className="plan-detail__checkin-address">{c.address}</Text>}
+                  {!!c.note && <Text className="plan-detail__checkin-note">{c.note}</Text>}
+                </View>
+              </View>
+            ))}
+          </View>
+        )}
+      </View>
 
       {/* 备注 / 同行人 */}
       {(trip.note || (trip.companions || []).length > 0) && (

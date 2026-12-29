@@ -3,12 +3,16 @@ import Taro, { useDidShow } from '@tarojs/taro'
 import { View, Text, Image, Input, Button, ScrollView } from '@tarojs/components'
 import { fetchTrips } from '@/services/trip'
 import { fetchUser, saveUser } from '@/services/user'
+import { fetchFoods } from '@/services/food'
 import { uploadFile } from '@/services/media'
-import { DEFAULT_PROFILE, type Trip, type UserProfile } from '@/services/types'
+import { MEMORY_MESSAGE_TEMPLATE_ID } from '@/config'
+import { DEFAULT_PROFILE, type FoodEntry, type Trip, type UserProfile } from '@/services/types'
 import { sync } from '@/utils/sync'
 import { PROVINCE_TOTAL, budgetTotals, getStats } from '@/utils/stats'
 import { isOngoingTrip, todayStr, tripDays } from '@/utils/date'
 import { moneyText } from '@/utils/format'
+import { getFoodStats } from '@/utils/food'
+import { nextAnniversary, todayMemory } from '@/utils/memory'
 import { planCountdown, planDateText, sortPlans, sortRecords } from '@/utils/trip-view'
 import Cover from '@/components/Cover'
 import Empty from '@/components/Empty'
@@ -23,19 +27,24 @@ interface ProfileDraft {
 export default function Home() {
   const [trips, setTrips] = useState<Trip[] | null>(null)
   const [profile, setProfile] = useState<UserProfile | null>(null)
+  const [foods, setFoods] = useState<FoodEntry[]>([])
   const [sheetOpen, setSheetOpen] = useState(false)
   const [draft, setDraft] = useState<ProfileDraft>({ avatarUrl: '', nickname: '', motto: '' })
 
   const loadTrips = () => sync(async () => setTrips(await fetchTrips()))
   const loadProfile = () => sync(async () => setProfile(await fetchUser()))
+  const loadFoods = () => sync(async () => setFoods(await fetchFoods()), { loading: false })
 
   useDidShow(() => {
     loadTrips()
     loadProfile()
+    loadFoods()
   })
 
   const list = trips || []
   const stats = getStats(list)
+  const foodStats = getFoodStats(foods)
+  const memory = todayMemory(list, foods)
   const display = profile || DEFAULT_PROFILE
 
   const plannedTrips = sortPlans(list.filter((t) => t.type === 'planned'))
@@ -79,8 +88,48 @@ export default function Home() {
     if (ok) setSheetOpen(false)
   }
 
-  const openFootprint = () => {
-    Taro.showToast({ title: '足迹地图正在准备中', icon: 'none' })
+  const openFootprint = () => Taro.navigateTo({ url: '/pages/footprint/index' })
+
+  const openMemory = () => {
+    if (!memory) return
+    if (memory.kind === 'food') Taro.navigateTo({ url: `/pages/food/detail?id=${memory.id}` })
+    else Taro.navigateTo({ url: `/pages/record/detail?id=${memory.id}` })
+  }
+
+  const subscribeMemory = () => {
+    if (!memory) return
+    if (!MEMORY_MESSAGE_TEMPLATE_ID) {
+      Taro.showToast({ title: '订阅消息模板待配置，先在「那年今日」里看回忆', icon: 'none' })
+      return
+    }
+    sync(
+      async () => {
+        // Taro 4 的类型把订阅消息选项声明成 entityIds，微信端实际参数是 tmplIds
+        const res = await Taro.requestSubscribeMessage({
+          tmplIds: [MEMORY_MESSAGE_TEMPLATE_ID],
+        } as unknown as Parameters<typeof Taro.requestSubscribeMessage>[0])
+        if (res[MEMORY_MESSAGE_TEMPLATE_ID] !== 'accept') return false
+        // 授权通过后把待推送任务交给云函数，到下一个纪念日当天发送
+        const result = await Taro.cloud.callFunction({
+          name: 'memoryPush',
+          data: {
+            action: 'subscribe',
+            type: 'memory',
+            sendDate: nextAnniversary(memory.date),
+            title: `那年今日 · ${memory.title}`,
+            startDate: memory.date,
+            destination: memory.place,
+            content: memory.content,
+            page: memory.page,
+          },
+        })
+        if (!(result.result as any)?.ok) throw new Error('subscribe task failed')
+        return true
+      },
+      { loading: '保存提醒中' },
+    ).then((accepted) => {
+      if (accepted) Taro.showToast({ title: '已开启，纪念日当天提醒你', icon: 'none' })
+    })
   }
 
   const goPlanDetail = (id: string) => Taro.navigateTo({ url: `/pages/plan/detail?id=${id}` })
@@ -89,6 +138,8 @@ export default function Home() {
   const goRecordEdit = () => Taro.navigateTo({ url: '/pages/record/edit' })
   const goPlanTab = () => Taro.switchTab({ url: '/pages/plan/index' })
   const goRecordTab = () => Taro.switchTab({ url: '/pages/record/index' })
+  const goFoodTab = () => Taro.switchTab({ url: '/pages/food/index' })
+  const goFoodEdit = () => Taro.navigateTo({ url: '/pages/food/edit' })
 
   return (
     <View className="page page--tab home">
@@ -131,6 +182,45 @@ export default function Home() {
           <Text className="home__stat-num">{stats.tripDays}</Text>
           <Text className="home__stat-label">旅行天数</Text>
         </View>
+      </View>
+
+      {/* 那年今日 · 回忆 */}
+      {memory && (
+        <View className="card home__memory" onClick={openMemory}>
+          <Cover src={memory.cover} className="home__memory-cover" emoji="💌" />
+          <View className="home__memory-main">
+            <Text className="home__memory-label">💌 {memory.label}</Text>
+            <Text className="home__memory-title">{memory.title}</Text>
+            {!!memory.meta && <Text className="home__memory-meta">{memory.meta}</Text>}
+          </View>
+          <Text className="home__memory-subscribe" onClick={(e) => {
+            e.stopPropagation()
+            subscribeMemory()
+          }}>
+            提醒
+          </Text>
+        </View>
+      )}
+
+      {/* 美食日记 */}
+      <View className="card home__food" onClick={goFoodTab}>
+        <View className="home__food-icon">
+          <Text className="home__food-emoji">🍜</Text>
+        </View>
+        <View className="home__food-main">
+          <Text className="home__food-title">我的美食日记</Text>
+          <Text className="home__food-sub">
+            {foodStats.shopCount > 0 || foodStats.wishCount > 0
+              ? `吃过 ${foodStats.shopCount} 家 · ${foodStats.cityCount} 城 · 想吃 ${foodStats.wishCount} 家`
+              : '吃过的、想吃的都记下来，攒成自己的美食地图'}
+          </Text>
+        </View>
+        <Text className="home__food-more" onClick={(e) => {
+          e.stopPropagation()
+          goFoodEdit()
+        }}>
+          ＋记
+        </Text>
       </View>
 
       {/* 足迹地图 */}

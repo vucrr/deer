@@ -1,0 +1,82 @@
+@import '../../styles/variables.less';
+
+.ledger-edit {
+  padding-top: 8px;
+
+  &__amount-card {
+    padding: 14px;
+    background: linear-gradient(150deg, #FFFFFF 0%, #EEFFFF 100%);
+  }
+
+  &__label {
+    font-size: 12px;
+    font-weight: 600;
+    color: @sub;
+  }
+
+  &__amount-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  &__currency {
+    font-size: 20px;
+    font-weight: 800;
+    color: @text;
+  }
+
+  &__amount-input {
+    flex: 1;
+    height: 44px;
+    font-size: 30px;
+    font-weight: 800;
+    color: @text;
+  }
+
+  &__placeholder {
+    color: @muted;
+    font-weight: 400;
+  }
+
+  &__cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+  }
+
+  &__cat {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: @bg;
+    border: 1px solid @line;
+    color: @sub;
+
+    &--on {
+      background: @grad-aqua;
+      border-color: transparent;
+      color: @aqua-btn-text;
+    }
+  }
+
+  &__delete {
+    margin-top: 14px;
+    height: 42px;
+    border-radius: 21px;
+    background: @card;
+    border: 1px solid #F3D2CF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__delete-text {
+    font-size: 13px;
+    font-weight: 700;
+    color: #C8554B;
+  }
+}

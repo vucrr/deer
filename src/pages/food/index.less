@@ -1,0 +1,273 @@
+@import '../../styles/variables.less';
+@import '../../styles/mixins.less';
+
+.food {
+  &__search {
+    margin-top: 4px;
+  }
+
+  &__placeholder {
+    color: @muted;
+  }
+
+  &__hero {
+    margin-top: 10px;
+    padding: 14px 14px 12px;
+    background: linear-gradient(160deg, #FFFFFF 0%, #F0FFFF 100%);
+  }
+
+  &__hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  &__hero-who {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__hero-title {
+    display: block;
+    font-size: 18px;
+    font-weight: 800;
+    color: @text;
+  }
+
+  &__hero-sub {
+    display: block;
+    margin-top: 3px;
+    font-size: 11px;
+    color: @sub;
+  }
+
+  &__poster-btn {
+    flex: none;
+    height: 28px;
+    padding: 0 11px;
+    border-radius: 14px;
+    background: @grad-aqua;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 8rpx 20rpx rgba(0, 190, 190, 0.24);
+  }
+
+  &__poster-btn-text {
+    font-size: 11px;
+    font-weight: 700;
+    color: @aqua-btn-text;
+  }
+
+  &__stats {
+    display: flex;
+    margin-top: 12px;
+    padding: 10px 0;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.78);
+  }
+
+  &__stat {
+    flex: 1;
+    text-align: center;
+  }
+
+  &__stat-num {
+    display: block;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: @aqua-ink-2;
+  }
+
+  &__stat-label {
+    font-size: 10px;
+    color: @sub;
+  }
+
+  &__profile {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed @line;
+  }
+
+  &__profile-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__profile-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: @aqua-ink;
+  }
+
+  &__profile-more {
+    font-size: 11px;
+    font-weight: 600;
+    color: @aqua-ink;
+  }
+
+  &__profile-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 7px;
+  }
+
+  &__flavor {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: @tint;
+    color: @aqua-ink;
+  }
+
+  &__cities {
+    margin-top: 10px;
+    white-space: nowrap;
+  }
+
+  &__city-chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-right: 7px;
+    padding: 5px 10px;
+    border-radius: 12px;
+    background: @bg;
+    border: 1px solid @line;
+  }
+
+  &__city-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: @text;
+  }
+
+  &__city-count {
+    font-size: 10px;
+    color: @sub;
+  }
+
+  &__filters {
+    margin-top: 10px;
+  }
+
+  &__list {
+    padding-bottom: 12px;
+  }
+
+  &__card {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 9px;
+    overflow: hidden;
+  }
+
+  &__cover {
+    width: 86px;
+    height: 86px;
+    flex: none;
+    border-radius: 14px;
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1px 2px 1px 0;
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &__name {
+    flex: 1;
+    min-width: 0;
+    .ellipsis();
+    font-size: 15px;
+    font-weight: 800;
+    color: @text;
+  }
+
+  &__rating {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  &__rating-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: @sub;
+  }
+
+  &__wish-tag {
+    flex: none;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #FFF3D6;
+    color: #9A6B13;
+  }
+
+  &__meta {
+    display: block;
+    margin-top: 4px;
+    .ellipsis();
+    font-size: 11px;
+    color: @sub;
+  }
+
+  &__dishes {
+    display: block;
+    margin-top: 4px;
+    .ellipsis();
+    font-size: 11px;
+    font-weight: 600;
+    color: @aqua-ink;
+  }
+
+  &__tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    margin-top: 6px;
+  }
+
+  &__badge {
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.4;
+    padding: 2px 7px;
+    border-radius: 999px;
+
+    &--must {
+      background: @aqua-btn-text;
+      color: #7FFFFF;
+    }
+
+    &--bad {
+      background: #FDECEC;
+      color: #B3473D;
+    }
+
+    &--again {
+      background: #FFF3D6;
+      color: #9A6B13;
+    }
+  }
+}

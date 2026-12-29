@@ -1,0 +1,236 @@
+@import '../../styles/variables.less';
+@import '../../styles/mixins.less';
+
+.footprint {
+  padding-top: 8px;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+
+  &__hero {
+    padding: 14px;
+    background: linear-gradient(150deg, #B8FFFF 0%, #E6FFFF 58%, #FFFFFF 100%);
+  }
+
+  &__hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  &__hero-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: @aqua-ink;
+  }
+
+  &__hero-num-row {
+    display: flex;
+    align-items: baseline;
+    margin-top: 2px;
+  }
+
+  &__hero-num {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: @aqua-btn-text;
+  }
+
+  &__hero-total {
+    font-size: 12px;
+    font-weight: 600;
+    color: @sub;
+  }
+
+  &__hero-emoji {
+    font-size: 34px;
+  }
+
+  &__bar {
+    margin-top: 10px;
+  }
+
+  &__stats {
+    display: flex;
+    margin-top: 12px;
+    padding: 10px 0;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.75);
+  }
+
+  &__stat {
+    flex: 1;
+    text-align: center;
+  }
+
+  &__stat-num {
+    display: block;
+    font-size: 18px;
+    font-weight: 800;
+    color: @text;
+    line-height: 1.2;
+  }
+
+  &__stat-label {
+    font-size: 10px;
+    color: @sub;
+  }
+
+  &__section {
+    margin-top: 10px;
+    padding: 12px 14px 14px;
+  }
+
+  &__section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &__section-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: @text;
+  }
+
+  &__section-tip {
+    font-size: 10px;
+    color: @muted;
+  }
+
+  &__section-more {
+    font-size: 11px;
+    font-weight: 700;
+    color: @aqua-ink;
+  }
+
+  &__provinces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  &__province {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: @bg;
+    color: @muted;
+
+    &--lit {
+      background: @tint;
+      color: @aqua-ink;
+    }
+
+    &--active {
+      background: @grad-aqua;
+      color: @aqua-btn-text;
+    }
+  }
+
+  &__detail {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: @bg;
+  }
+
+  &__detail-title {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    color: @text;
+  }
+
+  &__detail-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 7px;
+  }
+
+  &__detail-label {
+    width: 32px;
+    flex: none;
+    padding-top: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    color: @sub;
+  }
+
+  &__detail-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  &__city {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: @card;
+    border: 1px solid @line;
+    color: @text;
+
+    &--food {
+      background: #FFF8E8;
+      border-color: #FFE7B8;
+      color: #9A6B13;
+    }
+  }
+
+  &__empty-text {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    color: @muted;
+  }
+
+  &__food-cities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+  }
+
+  &__food-city {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    padding: 5px 10px;
+    border-radius: 12px;
+    background: @bg;
+    border: 1px solid @line;
+  }
+
+  &__food-city-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: @text;
+  }
+
+  &__food-city-count {
+    font-size: 10px;
+    color: @sub;
+  }
+
+  &__cta-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  &__cta {
+    .ghost-btn(40px, 12px);
+    flex: 1;
+  }
+
+  &__cta-text {
+    font-size: 12px;
+    font-weight: 700;
+    color: @aqua-ink;
+  }
+}
